@@ -1,0 +1,457 @@
+.co-page {
+  background: #faf7f5;
+  min-height: 60vh;
+  padding-bottom: 80px;
+}
+
+.co-container {
+  padding-top: 32px;
+}
+
+.co-title {
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-size: clamp(30px, 3.4vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: #141414;
+  margin: 0 0 28px;
+}
+
+// ── Empty state ───────────────────────────────────────
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+
+  .empty-icon {
+    font-size: 76px;
+    color: #d9d9d9;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: var(--font-display, 'Playfair Display', serif);
+    font-weight: 600;
+    font-size: 30px;
+    color: #141414;
+    margin-bottom: 8px;
+  }
+  p  { color: #999; margin-bottom: 28px; }
+}
+
+// ── Form sections ─────────────────────────────────────
+.co-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.form-section {
+  background: white;
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 16px;
+  border: 1px solid #f0ebe8;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 20px;
+}
+
+.field-optional {
+  font-weight: 400;
+  color: #aaa;
+}
+
+// ── Required-field asterisk ──────────────────────────
+// ng-zorro's own `.ant-form-item-required::before` reads the antd error-colour
+// CSS variable, which this app never defines — it was rendering the asterisk
+// in the same ink colour as the label text, easy to miss. Force it red.
+::ng-deep {
+  .ant-form-item-required::before {
+    color: #e33 !important;
+  }
+
+  .ant-form-item-label > label {
+    font-weight: 600;
+    color: #333;
+  }
+}
+
+// ── Saved address picker ─────────────────────────────
+.saved-address-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -8px 0 20px;
+}
+
+.saved-address-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #595959;
+  background: #fff;
+  border: 1.5px solid #e6e0da;
+  border-radius: 999px;
+  cursor: pointer;
+  max-width: 260px;
+
+  &:hover { border-color: #c8895e; }
+
+  &.active {
+    color: #7a4533;
+    background: #fdf6f0;
+    border-color: #c8895e;
+  }
+}
+
+.saved-address-default {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #52c41a;
+  margin-left: 2px;
+}
+
+// ── COD box ───────────────────────────────────────────
+.cod-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: #fdf6f0;
+  border: 2px solid #c8895e;
+  border-radius: 10px;
+
+  .cod-icon {
+    font-size: 30px;
+    color: #7a4533;
+    flex-shrink: 0;
+  }
+
+  .cod-title {
+    font-weight: 700;
+    font-size: 17px;
+    color: #1a1a1a;
+  }
+
+  .cod-sub {
+    font-size: 15px;
+    color: #888;
+    margin-top: 2px;
+  }
+
+  .cod-check {
+    margin-left: auto;
+    font-size: 24px;
+    color: #52c41a;
+    flex-shrink: 0;
+  }
+}
+
+// ── Place order button ────────────────────────────────
+.place-order-btn {
+  height: 52px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+// ── Summary panel ─────────────────────────────────────
+.summary-panel {
+  background: white;
+  border-radius: 14px;
+  padding: 24px 28px;
+  border: 1px solid #f0ebe8;
+  position: sticky;
+  top: 88px;
+}
+
+// ── Cart items ────────────────────────────────────────
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f5f0ee;
+
+  &:last-child { border-bottom: none; }
+
+  .item-img {
+    width: 72px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+    background: #f8f4f1;
+  }
+
+  .item-info {
+    flex: 1;
+    min-width: 0;
+    // Belt-and-suspenders: the qty controls/total/remove-button all refuse to
+    // shrink (flex-shrink: 0), so on a cramped column this can get squeezed
+    // to 0 width. `overflow: hidden` here (not just on .item-name) stops its
+    // text spilling out and overlapping those siblings if that happens
+    // before the wrap breakpoint below catches it.
+    overflow: hidden;
+
+    .item-name {
+      font-weight: 600;
+      font-size: 16px;
+      color: #1a1a1a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-meta {
+      font-size: 14px;
+      color: #aaa;
+      margin: 3px 0 5px;
+    }
+
+    .item-price {
+      font-size: 16px;
+      color: #7a4533;
+      font-weight: 600;
+    }
+  }
+
+  .item-qty-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+
+    .qty-num {
+      font-weight: 600;
+      font-size: 17px;
+      min-width: 20px;
+      text-align: center;
+    }
+  }
+
+  .item-line-total {
+    font-weight: 700;
+    font-size: 16px;
+    color: #1a1a1a;
+    min-width: 64px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .remove-btn {
+    flex-shrink: 0;
+  }
+}
+
+// ── Totals ────────────────────────────────────────────
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  font-size: 17px;
+  color: #595959;
+  border-bottom: 1px solid #f5f0ee;
+
+  &:last-child { border-bottom: none; }
+
+  &.grand {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    padding-top: 14px;
+
+    .grand-amount { color: #7a4533; }
+  }
+}
+
+.free-ship-note {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #888;
+  text-align: center;
+  background: #fdf6f0;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+// ── Responsive ────────────────────────────────────────
+@media (max-width: 992px) {
+  .summary-panel { position: static; }
+}
+
+@media (max-width: 768px) {
+  .form-section { padding: 18px 16px; }
+  .summary-panel { padding: 18px 16px; }
+}
+
+// The summary column is a fraction of the page (nzLg=10/24), so it goes
+// cramped well before the page itself looks "mobile" — a ~1300px page (a
+// common laptop width) already leaves this column too narrow for
+// image + name/meta/price + qty stepper + line total + remove button on one
+// row. Wrapping qty/total/remove onto their own row here (same treatment the
+// old ≤768px breakpoint used) is what actually matches when the row runs out
+// of space, not the page's own width.
+@media (max-width: 1300px) {
+  .cart-item {
+    flex-wrap: wrap;
+
+    .item-line-total { display: none; }
+  }
+}
+
+// --- Gift card -------------------------------------------------------------
+// Sits under the totals, because a card is applied once shipping and VAT are
+// known — offering it earlier would show a "left to pay" figure that then
+// moves as soon as the customer types a city.
+.gift-card-box {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.1);
+}
+
+.gift-card-entry {
+  display: flex;
+  gap: 10px;
+
+  input {
+    flex: 1;
+    text-transform: uppercase;
+    // Comfortably tappable and readable; 16px also stops iOS Safari from
+    // zooming the page when the field is focused.
+    height: 46px;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+
+    // Deliberately louder than the rest of the form. This field competes
+    // with a page full of inputs, and a customer holding a card has to spot
+    // it without being told where to look — a default grey hairline border
+    // disappeared into the summary panel entirely.
+    border: 2px solid #8a6a3b;
+    background: #fdf8ef;
+    color: #3a2c17;
+    font-weight: 600;
+
+    &::placeholder {
+      color: #8a6a3b;
+      opacity: 1;            // Firefox dims placeholders by default.
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    &:hover { border-color: #6d532e; }
+
+    &:focus {
+      border-color: #6d532e;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(138, 106, 59, 0.18);
+    }
+  }
+
+  button {
+    height: 46px;
+    min-width: 96px;
+    font-size: 15px;
+    font-weight: 700;
+
+    // Solid, not the default ghost button — it reads as the action it is.
+    background: #8a6a3b;
+    border-color: #8a6a3b;
+    color: #fff;
+
+    &:hover:not([disabled]),
+    &:focus:not([disabled]) {
+      background: #6d532e;
+      border-color: #6d532e;
+      color: #fff;
+    }
+
+    &[disabled] {
+      background: #e6ddcd;
+      border-color: #e6ddcd;
+      color: #9c8b70;
+    }
+  }
+}
+
+.applied-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: #f4f9f4;
+  border: 1px solid #cfe6cf;
+
+  .applied-code {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .applied-note { font-size: 13.5px; color: #4b7a4b; }
+}
+
+.link-remove {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 13.5px;
+  color: #a33;
+  text-decoration: underline;
+
+  &:hover { color: #7d2626; }
+}
+
+.gift-card-error {
+  margin: 9px 0 0;
+  font-size: 14px;
+  color: #b03636;
+}
+
+.gift-card-note {
+  margin: 9px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #6b6b6b;
+
+  // Losing the unused balance is the single thing customers are most likely
+  // to be upset about afterwards, so it is warned about in amber, not grey.
+  &.warn {
+    color: #8a5a00;
+    background: #fff8e8;
+    border: 1px solid #f0dcae;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+}
+
+.total-row.gift-card-line span:last-child { color: #3f7a3f; font-weight: 600; }

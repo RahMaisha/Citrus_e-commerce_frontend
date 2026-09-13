@@ -1,0 +1,14 @@
+@if (visible()) {
+  <div class="cookie-bar">
+    <div class="cookie-inner">
+      <p class="cookie-text">
+        We use cookies to give you a better shopping experience and to understand how our site is
+        used. See our <a routerLink="/cookie-policy">Cookie Policy</a> for details.
+      </p>
+      <div class="cookie-actions">
+        <button class="cookie-decline" (click)="decline()">Decline</button>
+        <button class="cookie-accept" (click)="accept()">Allow Cookies</button>
+      </div>
+    </div>
+  </div>
+}

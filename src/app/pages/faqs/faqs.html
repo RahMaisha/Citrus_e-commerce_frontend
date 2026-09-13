@@ -1,0 +1,48 @@
+<nti-help-hub title="FAQs">
+
+  <p class="faq-intro">
+    Got questions about shopping with Citrus? We've put together answers to the things our
+    customers ask us most — from sarees and jewellery to home décor and gifts. If you don't find
+    what you're looking for here, feel free to reach out — we're always happy to help.
+  </p>
+
+  <nav class="faq-pill-nav">
+    @for (cat of categories; track cat.id) {
+      <a [href]="'#' + cat.id" (click)="scrollTo(cat.id, $event)">{{ cat.name }}</a>
+    }
+  </nav>
+
+  <div class="faq-body">
+    @for (cat of categories; track cat.id) {
+      <section [id]="cat.id" class="faq-category">
+        <h2 class="faq-category-title">{{ cat.name }}</h2>
+
+        <div class="faq-list">
+          @for (item of cat.questions; track item.q) {
+            <div class="faq-item" [class.open]="isOpen(cat.id + '|' + item.q)">
+              <button class="faq-question" (click)="toggle(cat.id + '|' + item.q)">
+                <span>{{ item.q }}</span>
+                <nz-icon class="faq-chevron" nzType="down" nzTheme="outline"></nz-icon>
+              </button>
+              @if (isOpen(cat.id + '|' + item.q)) {
+                <div class="faq-answer">
+                  <p>{{ item.a }}</p>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </section>
+    }
+  </div>
+
+  <div class="faq-cta">
+    <h3>Still have questions?</h3>
+    <p>We're just a message away. Get in touch and we'll get back to you as soon as we can.</p>
+    <div class="faq-cta-contact">
+      <a routerLink="/contact-us"><nz-icon nzType="mail" nzTheme="outline"></nz-icon> Contact Us</a>
+      <a href="mailto:info@citrus.com"><nz-icon nzType="mail" nzTheme="outline"></nz-icon> info&#64;citrus.com</a>
+    </div>
+  </div>
+
+</nti-help-hub>

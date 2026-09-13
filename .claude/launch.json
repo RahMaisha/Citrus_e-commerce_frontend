@@ -1,0 +1,21 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "citrus-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "port": 4203
+    },
+    {
+      "name": "citrus-api",
+      "runtimeExecutable": "php",
+      "runtimeArgs": [
+        "E:/projects/citrus-backend-app/backend/artisan",
+        "serve",
+        "--port=8000"
+      ],
+      "port": 8000
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+/* Sticky footer: layout fills full height, content grows, footer stays at bottom */
+nz-layout.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+nz-content.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+nti-footer {
+  margin-top: auto;
+}
+
+.header {
+  /* Single source of truth for the header's side gutter. The full-bleed mega
+     panel cancels it with a negative offset (header.css), so the two must stay
+     in step — hardcoding the value twice let them drift and overflow the page. */
+  --header-gutter: 50px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line, #ece4d8);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(60, 36, 20, 0.07));
+  padding: 14px var(--header-gutter) !important;
+}
+/* Tighter gutters on narrow desktops so the nav row keeps fitting before it
+   has to fall back to the drawer (see the breakpoint note in header.css). */
+@media (max-width: 1199px) {
+  .header {
+    --header-gutter: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header{
+    width: 100%;
+    align-items: center;
+    --header-gutter: 16px;
+    padding: 10px var(--header-gutter) !important;
+  }
+}
+
+/* Global "jump to top" FAB -- style reference: kalki's mobile back-to-top
+   (white circle, up chevron, bottom-right). Sits below the cookie bar's
+   z-index (1100) so the consent banner always wins if both are visible. */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line, #ece4d8);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink, #141414);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: var(--shadow-md, 0 4px 16px rgba(0, 0, 0, 0.16));
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  animation: back-to-top-bounce 1.8s ease-in-out infinite;
+}
+
+@keyframes back-to-top-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.back-to-top:hover {
+  background: var(--primary, #1a1a1a);
+  color: #fff;
+  animation-play-state: paused;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg, 0 6px 20px rgba(0, 0, 0, 0.22));
+}
+
+.back-to-top:active {
+  animation-play-state: paused;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
+  }
+}

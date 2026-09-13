@@ -1,0 +1,106 @@
+<nti-help-hub title="Contact Us">
+
+  <p class="contact-intro">
+    We'd love to hear from you — whether it's a question about a product, a customization request,
+    an order, or a collaboration. Send us a message and our team will get back to you as soon as we can.
+  </p>
+
+  <div class="contact-grid">
+
+    <!-- Reach-out form -->
+    <div class="contact-form-wrap">
+      @if (!sent()) {
+        <form #contactForm="ngForm" (ngSubmit)="submit(contactForm.valid ?? false)" novalidate>
+          <div class="field">
+            <label for="c-name">Full Name</label>
+            <input id="c-name" name="name" type="text" [(ngModel)]="form.name" required
+                   #name="ngModel" placeholder="Your name">
+            @if (name.invalid && name.touched) {
+              <small class="field-error">Please enter your name.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="c-email">Email Address</label>
+            <input id="c-email" name="email" type="email" [(ngModel)]="form.email" required email
+                   #email="ngModel" placeholder="you@example.com">
+            @if (email.invalid && email.touched) {
+              <small class="field-error">Please enter a valid email.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="c-subject">Subject</label>
+            <input id="c-subject" name="subject" type="text" [(ngModel)]="form.subject" required
+                   #subject="ngModel" placeholder="What's this about?">
+            @if (subject.invalid && subject.touched) {
+              <small class="field-error">Please add a subject.</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message" rows="5" [(ngModel)]="form.message" required
+                      #message="ngModel" placeholder="Write your message…"></textarea>
+            @if (message.invalid && message.touched) {
+              <small class="field-error">Please write a message.</small>
+            }
+          </div>
+
+          <button type="submit" class="contact-submit" [disabled]="submitting()">
+            {{ submitting() ? 'Sending…' : 'Send Message' }}
+            @if (!submitting()) { <nz-icon nzType="right" nzTheme="outline"></nz-icon> }
+          </button>
+        </form>
+      } @else {
+        <div class="contact-success">
+          <span class="contact-success-icon">
+            <nz-icon nzType="check-circle" nzTheme="fill"></nz-icon>
+          </span>
+          <h3>Thank you — your message is on its way.</h3>
+          <p>We've received your note and will reply to your email shortly.</p>
+          <button class="contact-reset" (click)="resetForm()">Send another message</button>
+        </div>
+      }
+    </div>
+
+    <!-- Contact details -->
+    <aside class="contact-info">
+      <h3 class="contact-info-title">Reach Us Directly</h3>
+
+      <div class="contact-info-item">
+        <span class="contact-info-icon"><nz-icon nzType="mail" nzTheme="outline"></nz-icon></span>
+        <div>
+          <span class="contact-info-label">Email</span>
+          <a href="mailto:info@citrus.com">info&#64;citrus.com</a>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <span class="contact-info-icon"><nz-icon nzType="environment" nzTheme="outline"></nz-icon></span>
+        <div>
+          <span class="contact-info-label">Visit Us</span>
+          <span class="contact-info-text">4th Floor, Lily Pond Center,<br>3 RK Mission Rd, Dhaka 1203</span>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <span class="contact-info-icon"><nz-icon nzType="customer-service" nzTheme="outline"></nz-icon></span>
+        <div>
+          <span class="contact-info-label">Support Hours</span>
+          <span class="contact-info-text">Saturday – Thursday, 10:00 AM – 7:00 PM</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Google Map -->
+  <div class="contact-map">
+    <iframe
+      title="Citrus Boutiques location map"
+      src="https://www.google.com/maps?q=Lily+Pond+Center,+3+RK+Mission+Rd,+Dhaka+1203&output=embed"
+      width="100%" height="380" style="border:0;" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+
+</nti-help-hub>

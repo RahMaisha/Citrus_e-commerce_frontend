@@ -1,0 +1,336 @@
+
+<div class="pd-page">
+
+@if (!product) {
+  <div class="container d-flex justify-content-center align-items-center" style="height: 60vh">
+    {{ notFound ? 'Product not found.' : 'Loading...' }}
+  </div>
+} @else {
+
+  <!-- Breadcrumb -->
+  <div class="pd-breadcrumb container">
+    <a routerLink="/">Home</a>
+    <span class="sep">›</span>
+    @if (product.category_slug) {
+      <a [routerLink]="['/category', product.category_slug]">{{ product.category }}</a>
+    } @else {
+      <span>{{ product.category }}</span>
+    }
+    <span class="sep">›</span>
+    <span>{{ product.name }}</span>
+  </div>
+
+  <div class="container pd-body">
+    <nz-row [nzGutter]="[{ xs: 0, sm: 0, md: 0, lg: 72 }, 72]">
+
+      <!-- Image Gallery -->
+      <nz-col [nzXs]="24" [nzLg]="12">
+        <div class="image-gallery">
+          <div class="main-image-wrap"
+               (mouseenter)="zoomActive = true"
+               (mouseleave)="zoomActive = false"
+               (mousemove)="onZoomMove($event)">
+            <img [src]="currentImages[currentImageIndex]" [alt]="product.name" class="main-image"
+                 [class.zoomed]="zoomActive" [style.transform-origin]="zoomOrigin" />
+
+            <button class="wishlist-btn" [class.active]="wishlisted"
+                    (click)="toggleWishlist(); $event.stopPropagation()" aria-label="Add to wishlist">
+              <span nz-icon nzType="heart" [nzTheme]="wishlisted ? 'fill' : 'outline'"></span>
+            </button>
+
+            @if (currentImages.length > 1) {
+              <button nz-button nzType="default" nzShape="circle" class="nav-button prev-button" (click)="prevImage()">
+                <span nz-icon nzType="left"></span>
+              </button>
+              <button nz-button nzType="default" nzShape="circle" class="nav-button next-button" (click)="nextImage()">
+                <span nz-icon nzType="right"></span>
+              </button>
+
+              <div class="dots-indicator">
+                <span
+                  *ngFor="let img of currentImages; let i = index"
+                  class="dot"
+                  [class.active]="i === currentImageIndex"
+                  (click)="selectImage(i)">
+                </span>
+              </div>
+            }
+          </div>
+
+          <!-- Thumbnails -->
+          @if (currentImages.length > 1) {
+            <div class="thumbnail-row">
+              <div
+                *ngFor="let image of currentImages; let i = index"
+                class="thumbnail"
+                [class.active]="i === currentImageIndex"
+                (click)="selectImage(i)">
+                <img [src]="image" [alt]="product.name" />
+              </div>
+            </div>
+          }
+        </div>
+      </nz-col>
+
+      <!-- Product Info -->
+      <nz-col [nzXs]="24" [nzLg]="12">
+        <div class="product-info">
+
+          <nz-tag class="category-tag">{{ product.category }}</nz-tag>
+          <h1 class="product-title">{{ product.name }}</h1>
+
+          <div class="rating-row">
+            @if (product.rating > 0) {
+              <nz-rate [ngModel]="product.rating" nzDisabled nzAllowHalf></nz-rate>
+              <span class="rating-val">{{ product.rating }}</span>
+              <span class="rating-count">({{ product.reviews }} review{{ product.reviews === 1 ? '' : 's' }})</span>
+            } @else {
+              <span class="rating-count">No reviews yet</span>
+            }
+          </div>
+
+          <div class="price-row">
+            <span class="price">{{ currentPrice | currency:'৳' }}</span>
+            @if (isOnSale) {
+              <span class="original-price">{{ currentOriginalPrice | currency:'৳' }}</span>
+              <span class="discount-badge">-{{ discountPercent }}%</span>
+            }
+            <span class="stock-badge" [class.out]="!isInStock">
+              <span class="stock-dot"></span>
+              {{ isInStock ? 'In Stock' : 'Out of Stock' }}
+            </span>
+          </div>
+
+          <!-- Description now carries admin-authored rich text (bold/colour
+               via the admin's Quill editor). Bound via sanitizedDescription
+               (see product-details.ts) rather than the raw string directly —
+               Angular's automatic [innerHTML] sanitizer strips the `style`
+               attribute outright, which would silently drop the colour
+               formatting; the getter marks it trusted after the server has
+               already narrowed it to a safe allowlist. -->
+          <div class="product-desc" [innerHTML]="sanitizedDescription"></div>
+
+          <nz-divider></nz-divider>
+
+          <!-- Color -->
+          <div class="option-group">
+            <div class="option-label">Color <span class="option-val">{{ selectedColorName }}</span></div>
+            <div class="color-swatches">
+              <button
+                *ngFor="let color of product.colors; let i = index"
+                class="color-swatch"
+                [class.selected]="i === selectedColorIndex"
+                [class.unavailable]="!isColorAvailable(color.name)"
+                [style.background-color]="color.hex"
+                [title]="isColorAvailable(color.name) ? color.name : color.name + ' (out of stock)'"
+                [disabled]="!isColorAvailable(color.name)"
+                (click)="selectColor(i)">
+              </button>
+            </div>
+          </div>
+
+          <!-- Size -->
+          <div class="option-group">
+            <div class="option-label">
+              Size <span class="option-val">{{ selectedSize }}</span>
+            </div>
+            <nz-radio-group [(ngModel)]="selectedSize" nzButtonStyle="outline">
+              <label nz-radio-button *ngFor="let size of product.sizes" [nzValue]="size" [nzDisabled]="!isSizeAvailable(size)">{{ size }}</label>
+            </nz-radio-group>
+          </div>
+
+          <!-- Quantity -->
+          <div class="option-group">
+            <div class="option-label">Quantity</div>
+            <div class="qty-row">
+              <button nz-button nzShape="circle" (click)="changeQuantity(-1)">
+                <span nz-icon nzType="minus"></span>
+              </button>
+              <span class="qty-val">{{ quantity }}</span>
+              <button nz-button nzShape="circle" (click)="changeQuantity(1)">
+                <span nz-icon nzType="plus"></span>
+              </button>
+            </div>
+          </div>
+
+          <nz-divider></nz-divider>
+
+          <!-- Actions -->
+          <div class="actions">
+            <button nz-button nzType="primary" nzSize="large" class="btn-buynow" [disabled]="!isInStock" (click)="buyNow()">
+              {{ isInStock ? 'Buy Now' : 'Out of Stock' }}
+            </button>
+            <button nz-button nzType="default" nzSize="large" class="btn-cart" [disabled]="!isInStock" (click)="addToCart()">
+              <span nz-icon nzType="shopping-cart"></span>
+              Add to Cart
+            </button>
+          </div>
+
+          <!-- Features -->
+          <div class="features-block">
+            <div class="features-title">Product Features</div>
+            <ul class="features-list">
+              <li *ngFor="let feature of product.features">
+                <span nz-icon nzType="check-circle" nzTheme="fill" class="check-icon"></span>
+                {{ feature }}
+              </li>
+            </ul>
+          </div>
+
+          <!-- Benefits -->
+          <div class="benefits-row">
+            <div class="benefit-item">
+              <span nz-icon nzType="car" nzTheme="outline" class="benefit-icon"></span>
+              <div>
+                <div class="benefit-title">Free Shipping</div>
+                <div class="benefit-sub">Orders over ৳1,000</div>
+              </div>
+            </div>
+            <div class="benefit-item">
+              <span nz-icon nzType="reload" nzTheme="outline" class="benefit-icon"></span>
+              <div>
+                <div class="benefit-title">Easy Returns</div>
+                <div class="benefit-sub">30-day policy</div>
+              </div>
+            </div>
+            <div class="benefit-item">
+              <span nz-icon nzType="safety-certificate" nzTheme="outline" class="benefit-icon"></span>
+              <div>
+                <div class="benefit-title">Authentic</div>
+                <div class="benefit-sub">Boutique quality</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </nz-col>
+    </nz-row>
+  </div>
+
+  <!-- Reviews -->
+  <div class="container pd-reviews">
+    <nz-divider></nz-divider>
+    <h2 class="reviews-title">Reviews</h2>
+
+    @if (reviewsLoading()) {
+      <p class="reviews-empty">Loading reviews…</p>
+    } @else if (reviewsList().length === 0) {
+      <p class="reviews-empty">No reviews yet — be the first to share what you think.</p>
+    } @else {
+      <div class="reviews-list">
+        @for (r of reviewsList(); track r.id) {
+          <div class="review-item">
+            <div class="review-item-head">
+              <nz-rate [ngModel]="r.rating" nzDisabled></nz-rate>
+              @if (r.title) { <span class="review-item-title">{{ r.title }}</span> }
+            </div>
+            <p class="review-item-body">{{ r.body }}</p>
+            <span class="review-item-meta">{{ r.customer_name }} · {{ r.created_at | date:'d MMM y' }}</span>
+          </div>
+        }
+      </div>
+    }
+
+    <div class="review-form-area">
+      @if (reviewSubmitted()) {
+        <p class="review-notice">Thanks — your review has been submitted and will appear once approved.</p>
+      } @else if (!auth.isSignedIn()) {
+        <p class="reviews-empty"><a routerLink="/account">Sign in</a> to write a review — only customers who've received the item can review it.</p>
+      } @else if (!showReviewForm()) {
+        <button nz-button nzType="default" (click)="openReviewForm()">Write a Review</button>
+      } @else {
+        <div class="review-form">
+          @if (reviewError()) { <p class="review-error">{{ reviewError() }}</p> }
+          <div class="review-form-row">
+            <span class="option-label">Your Rating</span>
+            <nz-rate [(ngModel)]="reviewRating"></nz-rate>
+          </div>
+          <input class="review-form-input" type="text" [(ngModel)]="reviewTitle" placeholder="Title (optional)" maxlength="255">
+          <textarea class="review-form-textarea" [(ngModel)]="reviewBody" rows="4" placeholder="Share your experience with this product" maxlength="2000"></textarea>
+          <div class="review-form-actions">
+            <button nz-button nzType="primary" [disabled]="!reviewBody.trim() || submittingReview()" (click)="submitReview()">
+              {{ submittingReview() ? 'Submitting…' : 'Submit Review' }}
+            </button>
+            <button nz-button nzType="text" (click)="showReviewForm.set(false)">Cancel</button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Related products — same horizontal rail pattern as the landing page's New Arrivals/Sale rails. -->
+  @if (relatedProducts().length) {
+    <div class="container pd-related">
+      <nz-divider></nz-divider>
+      <h2 class="reviews-title">You May Also Like</h2>
+      <div class="scroll-row-wrap">
+        <button class="scroll-arrow scroll-arrow-left" (click)="scrollByAmount(relatedScroll, -1)" aria-label="Scroll left">
+          <nz-icon nzType="left"></nz-icon>
+        </button>
+        <div class="products-row" #relatedScroll>
+          @for (r of relatedProducts(); track r.id) {
+            <div class="product product-scroll" [routerLink]="['/item', r.id]">
+              <div class="product-img-wrap">
+                <img class="product-img-primary" [src]="relatedTileImage(r)" [alt]="r.name"/>
+                @if (relatedTileImage(r, 1)) {
+                  <img class="product-img-hover" [src]="relatedTileImage(r, 1)" [alt]="r.name"/>
+                }
+                <span class="stock-badge" [class.out]="!relatedIsInStock(r)">
+                  {{ relatedIsInStock(r) ? 'In Stock' : 'Out of Stock' }}
+                </span>
+                @if (relatedIsOnSale(r)) {
+                  <span class="sale-badge">-{{ relatedDiscountPercent(r) }}%</span>
+                }
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-3">
+                <span class="product-id">{{ r.id }}</span>
+                @if (r.rating > 0) {
+                  <span class="rating-chip">
+                    <nz-icon nzType="star"></nz-icon>{{ r.rating }}
+                  </span>
+                } @else {
+                  <span class="rating-chip rating-chip-new">New</span>
+                }
+              </div>
+              <span class="product-name">{{ r.name }}</span>
+              <h4 class="product-price">
+                <b>{{ r.price | currency:'৳' }}</b>
+                @if (relatedIsOnSale(r)) {
+                  <span class="product-original-price">{{ r.originalPrice | currency:'৳' }}</span>
+                }
+              </h4>
+            </div>
+          }
+        </div>
+        <button class="scroll-arrow scroll-arrow-right" (click)="scrollByAmount(relatedScroll, 1)" aria-label="Scroll right">
+          <nz-icon nzType="right"></nz-icon>
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Sticky buy bar — appears once the main action buttons scroll out of view. -->
+  <div class="sticky-buy" [class.visible]="showStickyBar">
+    <div class="container sticky-buy-inner">
+      <img class="sticky-thumb" [src]="currentImages[0]" [alt]="product.name" />
+      <div class="sticky-meta">
+        <span class="sticky-name">{{ product.name }}</span>
+        <span class="sticky-price">
+          {{ currentPrice | currency:'৳' }}
+          @if (isOnSale) {
+            <span class="sticky-original-price">{{ currentOriginalPrice | currency:'৳' }}</span>
+          }
+        </span>
+      </div>
+      <div class="sticky-btns">
+        <button nz-button nzSize="large" class="sticky-cart" [disabled]="!isInStock" (click)="addToCart()">
+          <span nz-icon nzType="shopping-cart"></span> Add to Cart
+        </button>
+        <button nz-button nzType="primary" nzSize="large" [disabled]="!isInStock" (click)="buyNow()">
+          {{ isInStock ? 'Buy Now' : 'Out of Stock' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+</div>

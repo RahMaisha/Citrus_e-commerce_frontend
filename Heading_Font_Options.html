@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Citrus — Heading Font Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Bodoni+Moda:ital,wght@0,500;0,600;1,500&family=DM+Serif+Display:ital@0;1&family=Marcellus&family=Cinzel:wght@500;600&display=swap">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    color: #141414;
+    background: #f4f4f4;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 56px 64px 64px;
+  }
+  .doc-head { border-bottom: 2px solid #141414; padding-bottom: 20px; margin-bottom: 36px; }
+  .brand { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #8a8a8a; margin-bottom: 8px; }
+  .doc-title { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 600; line-height: 1.05; }
+  .doc-intro { font-size: 14.5px; color: #444; margin-top: 12px; max-width: 640px; }
+
+  .specimen { padding: 26px 0; border-bottom: 1px solid #e6e6e6; break-inside: avoid; page-break-inside: avoid; }
+  .specimen:last-of-type { border-bottom: none; }
+  .spec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .spec-name { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; color: #141414; }
+  .spec-name .opt { color: #8a8a8a; font-weight: 600; margin-right: 8px; }
+  .spec-note { font-size: 12.5px; color: #8a8a8a; font-style: italic; }
+  .spec-big { font-size: 46px; line-height: 1.06; color: #141414; }
+  .spec-sub { font-size: 24px; color: #555; margin-top: 4px; }
+  .spec-para { font-family: 'Inter', sans-serif; font-size: 12.5px; color: #999; margin-top: 12px; }
+
+  .f-cormorant .spec-big { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+  .f-cormorant .spec-sub { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+  .f-fraunces .spec-big { font-family: 'Fraunces', serif; font-weight: 600; font-size: 40px; }
+  .f-fraunces .spec-sub { font-family: 'Fraunces', serif; font-weight: 500; font-size: 22px; }
+  .f-bodoni .spec-big { font-family: 'Bodoni Moda', serif; font-weight: 600; font-size: 38px; }
+  .f-bodoni .spec-sub { font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 21px; }
+  .f-dmserif .spec-big { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 40px; }
+  .f-dmserif .spec-sub { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 22px; }
+  .f-marcellus .spec-big { font-family: 'Marcellus', serif; font-weight: 400; }
+  .f-marcellus .spec-sub { font-family: 'Marcellus', serif; font-weight: 400; }
+  .f-cinzel .spec-big { font-family: 'Cinzel', serif; font-weight: 600; font-size: 32px; letter-spacing: 0.5px; }
+  .f-cinzel .spec-sub { font-family: 'Cinzel', serif; font-weight: 500; font-size: 18px; }
+
+  .rec { margin-top: 36px; padding: 22px 24px; background: #f5f5f5; border-radius: 10px; break-inside: avoid; }
+  .rec h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  .rec p { font-size: 13.5px; color: #444; }
+  .rec b { color: #141414; }
+  .foot { margin-top: 28px; font-size: 12px; color: #9a9a9a; }
+
+  @media print {
+    body { background: #fff; }
+    .page { max-width: none; padding: 0 8mm; }
+    .no-print { display: none; }
+  }
+  @page { size: A4; margin: 14mm; }
+  .no-print {
+    position: fixed; top: 16px; right: 16px; background: #141414; color: #fff;
+    font-size: 13px; padding: 10px 16px; border-radius: 8px; border: none; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<button class="no-print" onclick="window.print()">Save as PDF ⌘/Ctrl + P</button>
+<div class="page">
+
+  <div class="doc-head">
+    <div class="brand">Citrus Boutiques &amp; Handicrafts</div>
+    <div class="doc-title">Heading Font Options</div>
+    <p class="doc-intro">Six display-typeface options for the site's headings (hero, section titles, page titles), shown against the black &amp; white direction. Body text stays in Inter throughout. Each is rendered in its actual font below.</p>
+  </div>
+
+  <div class="specimen f-cormorant">
+    <div class="spec-head">
+      <span class="spec-name"><span class="opt">Option 1</span>Cormorant Garamond</span>
+      <span class="spec-note">Delicate, luxury editorial</span>
+    </div>
+    <div class="spec-big">Women's Fashion</div>
+    <div class="spec-sub">New Arrivals · Client Reviews · Jewellery</div>
+    <div class="spec-para">Fine, high-contrast serif with a refined couture feel — reads expensive and understated.</div>
+  </div>
+
+  <div class="specimen f-fraunces">
+    <div class="spec-head">
+      <span class="spec-name"><span class="opt">Option 2</span>Fraunces</span>
+      <span class="spec-note">Warm, characterful, modern-vintage</span>
+    </div>
+    <div class="spec-big">Women's Fashion</div>
+    <div class="spec-sub">New Arrivals · Client Reviews · Jewellery</div>
+    <div class="spec-para">Soft serif with personality and warmth — distinctive without feeling formal or bridal.</div>
+  </div>
+
+  <div class="specimen f-bodoni">
+    <div class="spec-head">
+      <span class="spec-name"><span class="opt">Option 3</span>Bodoni Moda</span>
+      <span class="spec-note">High-fashion, Vogue-style drama</span>
+    </div>
+    <div class="spec-big">Women's Fashion</div>
+    <div class="spec-sub">New Arrivals · Client Reviews · Jewellery</div>
+    <div class="spec-para">Extreme thick/thin contrast — bold, glossy, magazine-cover energy.</div>
+  </div>
+
+  <div class="specimen f-dmserif">
+    <div class="spec-head">
+      <span class="spec-name"><span class="opt">Option 4</span>DM Serif Display</span>
+      <span class="spec-note">Bold, confident, contemporary</span>
+    </div>
+    <div class="spec-big">Women's Fashion</div>
+    <div class="spec-sub">New Arrivals · Client Reviews · Jewellery</div>
+    <div class="spec-para">Rich, weighty serif that holds presence at large sizes — modern and assured.</div>
+  </div>
+
+  <div class="specimen f-marcellus">
+    <div class="spec-head">
+      <span class="spec-name"><span class="opt">Option 5</span>Marcellus</span>
+      <span class="spec-note">Refined roman, quiet and elegant</span>
+    </div>
+    <div class="spec-big">Women's Fashion</div>
+    <div class="spec-sub">New Arrivals · Client Reviews · Jewellery</div>
+    <div class="spec-para">Calm, classical roman letterforms — timeless and restrained, never loud.</div>
+  </div>
+
+  <div class="specimen f-cinzel">
+    <div class="spec-head">
+      <span class="spec-name"><span class="opt">Option 6</span>Cinzel</span>
+      <span class="spec-note">Roman caps, monogram luxury feel</span>
+    </div>
+    <div class="spec-big">Women's Fashion</div>
+    <div class="spec-sub">New Arrivals · Client Reviews</div>
+    <div class="spec-para">All-caps engraved Roman capitals — signals heritage and luxury, best used sparingly.</div>
+  </div>
+
+  <div class="rec">
+    <h3>A quick recommendation</h3>
+    <p>For a black &amp; white ethnic boutique, <b>Cormorant Garamond</b> gives the most refined luxury feel, <b>Fraunces</b> adds warmth and character, and <b>Bodoni Moda</b> pushes a bolder high-fashion statement. Any of the six can be applied site-wide instantly — the site uses a single font token, so switching is a one-line change.</p>
+  </div>
+
+  <p class="foot">Prepared for review · Citrus Boutiques &amp; Handicrafts · Body text: Inter · Headings: option selected above</p>
+
+</div>
+</body>
+</html>

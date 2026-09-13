@@ -1,0 +1,68 @@
+<div class="container cart-page">
+
+  <div class="cart-breadcrumb">
+    <a routerLink="/">Home</a>
+    <span class="sep">&rsaquo;</span>
+    <span>Cart</span>
+  </div>
+
+  <h1 class="cart-title">Your Cart</h1>
+
+  @if (cart.items().length === 0) {
+    <div class="cart-empty-page">
+      <span nz-icon nzType="shopping-cart" nzTheme="outline"></span>
+      <h3>Your cart is empty</h3>
+      <p>Looks like you haven't added anything yet.</p>
+      <a routerLink="/" class="cart-shop-btn">Continue Shopping</a>
+    </div>
+  } @else {
+    <div class="cart-layout">
+
+      <div class="cart-list">
+        @for (item of cart.items(); track $index) {
+          <div class="cart-row">
+            <img class="cart-row-img" [src]="item.image" [alt]="item.name" />
+            <div class="cart-row-info">
+              <span class="cart-row-name">{{ item.name }}</span>
+              <span class="cart-row-variant">
+                {{ item.color }}@if (item.size) { · Size {{ item.size }}}
+              </span>
+              <button class="cart-row-remove" (click)="remove($index)">
+                <nz-icon nzType="delete" nzTheme="outline"></nz-icon> Remove
+              </button>
+            </div>
+            <div class="cart-row-qty">
+              <button (click)="changeQty($index, -1, item.quantity)" aria-label="Decrease">
+                <nz-icon nzType="minus"></nz-icon>
+              </button>
+              <span>{{ item.quantity }}</span>
+              <button (click)="changeQty($index, 1, item.quantity)" aria-label="Increase">
+                <nz-icon nzType="plus"></nz-icon>
+              </button>
+            </div>
+            <div class="cart-row-price">{{ (item.price * item.quantity) | currency:'৳' }}</div>
+          </div>
+        }
+      </div>
+
+      <aside class="cart-summary">
+        <h3 class="cart-summary-title">Order Summary</h3>
+        <div class="cart-summary-line">
+          <span>Subtotal</span>
+          <span>{{ cart.subtotal() | currency:'৳' }}</span>
+        </div>
+        <div class="cart-summary-line muted">
+          <span>Shipping</span>
+          <span>Calculated at checkout</span>
+        </div>
+        <div class="cart-summary-total">
+          <span>Total</span>
+          <span>{{ cart.subtotal() | currency:'৳' }}</span>
+        </div>
+        <a routerLink="/checkout" class="cart-checkout-btn">Proceed to Checkout</a>
+        <a routerLink="/" class="cart-continue-link">Continue Shopping</a>
+      </aside>
+
+    </div>
+  }
+</div>

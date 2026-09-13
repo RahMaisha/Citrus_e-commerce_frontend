@@ -1,0 +1,70 @@
+// Placeholder body shown inside the shared HelpHub for pages whose real
+// content isn't written yet.
+.placeholder-body {
+  max-width: 520px;
+  padding: 20px 0 40px;
+
+  h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink, #1a1008);
+    margin: 18px 0 10px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-soft, #4a4038);
+    margin: 0 0 24px;
+  }
+}
+
+.placeholder-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--surface-3, #fbf1e3);
+  color: var(--primary, #1a1a1a);
+  font-size: 24px;
+}
+
+.placeholder-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--ink-soft, #4a4038);
+    text-decoration: none;
+
+    nz-icon { color: var(--primary, #1a1a1a); }
+
+    &:hover { color: var(--primary, #1a1a1a); }
+  }
+
+  .placeholder-primary {
+    background: var(--primary, #1a1a1a);
+    color: #fff;
+    font-weight: 700;
+    padding: 11px 20px;
+    border-radius: var(--radius-sm, 8px);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--dur-fast, 0.18s) var(--ease, ease), background var(--dur-fast) var(--ease);
+
+    nz-icon { color: #fff; }
+
+    &:hover {
+      background: var(--primary-deep, #000000);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+  }
+}

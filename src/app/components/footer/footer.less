@@ -1,0 +1,282 @@
+footer {
+  background: #111111;
+  color: rgba(255, 255, 255, 0.65);
+  width: 100%;
+  display: block;
+}
+
+// ---------------------------------------------------------------------------
+// Link columns + newsletter — even grid, dark boutique theme.
+// ---------------------------------------------------------------------------
+.footer-nav {
+  display: block;
+}
+
+.footer-nav-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1.4fr;
+  gap: 48px;
+  align-items: start;
+  padding: 72px 50px 56px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+// The heading doubles as the mobile drawer toggle (button, not <h4>) --
+// on desktop it just looks like a plain heading (see .footer-col-chevron
+// below, hidden until the mobile breakpoint).
+.footer-col-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: default;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 7px;
+}
+
+.footer-col-chevron {
+  display: none;
+}
+
+.footer-col-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-col-links a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.2s ease;
+
+  small {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 13px;
+    margin-left: 4px;
+  }
+
+  &:hover { color: #ffffff; }
+}
+
+// Newsletter column ---------------------------------------------------------
+.footer-col-news .footer-col-links {
+  gap: 16px;
+}
+
+.footer-news-sub {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.footer-news-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-news-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  font-size: 15px;
+  color: #141414;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+
+  &::placeholder { color: #9a9a9a; }
+  &:focus { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25); }
+}
+
+.footer-news-btn {
+  align-self: flex-start;
+  height: 50px;
+  padding: 0 34px;
+  border: none;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #141414;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: background 0.18s ease;
+
+  &:hover { background: #ececec; }
+}
+
+.footer-news-done {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  font-size: 14.5px;
+
+  [nz-icon] { color: #fff; font-size: 18px; }
+}
+
+// ---------------------------------------------------------------------------
+// Bottom row: brand wordmark + contact (left), social icons (right).
+// ---------------------------------------------------------------------------
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 0 50px;
+  padding: 30px 0 34px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+// Centered in the middle column so it reads as the footer's focal point,
+// with social icons pinned to the right (see .footer-social grid-column below).
+.footer-bottom-brand {
+  grid-column: 2;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.footer-logo-link {
+  display: inline-block;
+  line-height: 0;
+}
+
+.footer-logo-img {
+  height: 84px;
+  width: auto;
+  display: block;
+}
+
+.footer-brand-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  font-size: 14px;
+
+  a { color: rgba(255, 255, 255, 0.8); text-decoration: none; &:hover { color: #fff; } }
+  span { color: rgba(255, 255, 255, 0.5); }
+}
+
+.footer-copyright {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 2px;
+}
+
+.footer-social {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  gap: 10px;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 18px;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: #ffffff;
+    color: #141414;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Responsive
+// ---------------------------------------------------------------------------
+@media (max-width: 900px) {
+  .footer-nav-panel {
+    padding: 44px 24px;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 32px;
+  }
+
+  .footer-col-news {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    margin: 0 24px;
+    padding: 26px 0 30px;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .footer-bottom-brand { grid-column: 1; }
+  .footer-social { grid-column: 1; justify-self: center; }
+}
+
+@media (max-width: 560px) {
+  .footer-nav-panel {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 8px 24px 24px;
+  }
+
+  // Each column becomes a collapsible drawer: tap the heading to expand.
+  .footer-col {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .footer-col-title {
+    cursor: pointer;
+    padding: 18px 0;
+    margin: 0;
+  }
+
+  .footer-col-chevron {
+    display: inline-flex;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+    transition: transform 0.2s ease;
+  }
+
+  .footer-col.open .footer-col-chevron {
+    transform: rotate(180deg);
+  }
+
+  .footer-col-links {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+
+  .footer-col.open .footer-col-links {
+    max-height: 600px;
+    padding-bottom: 20px;
+  }
+}

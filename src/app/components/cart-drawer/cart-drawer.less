@@ -1,0 +1,218 @@
+.cart-drawer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+// ── Empty state ───────────────────────────────────────
+.cart-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  color: var(--ink-faint, #8a8a8a);
+
+  nz-icon { font-size: 52px; color: #cfcfcf; }
+
+  p { font-size: 16px; margin: 0; }
+
+  .cart-continue-empty {
+    background: none;
+    border: 1px solid var(--line, #e6e6e6);
+    color: #141414;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+
+    &:hover { border-color: #141414; }
+  }
+}
+
+// ── Items ─────────────────────────────────────────────
+.cart-items {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  margin: -8px -4px 0;
+  padding: 8px 4px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line, #efefef);
+
+  &:first-child { padding-top: 4px; }
+}
+
+.cart-item-img {
+  width: 92px;
+  height: 116px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  background: #f5f5f5;
+  border: 1px solid #ececec;
+}
+
+.cart-item-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cart-item-name {
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: #141414;
+  line-height: 1.25;
+}
+
+.cart-item-remove {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: #b0b0b0;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px;
+  transition: color 0.15s ease;
+
+  &:hover { color: #141414; }
+}
+
+.cart-item-variant {
+  font-size: 14.5px;
+  color: var(--ink-faint, #8a8a8a);
+  margin-top: 4px;
+}
+
+.cart-item-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.cart-qty {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line, #e6e6e6);
+  border-radius: 8px;
+  overflow: hidden;
+
+  button {
+    width: 38px;
+    height: 38px;
+    background: #fff;
+    border: none;
+    color: #141414;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    transition: background 0.15s ease;
+
+    &:hover { background: #f4f4f4; }
+  }
+
+  span {
+    min-width: 42px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #141414;
+  }
+}
+
+.cart-item-price {
+  font-size: 17px;
+  font-weight: 600;
+  color: #141414;
+}
+
+// ── Footer ────────────────────────────────────────────
+.cart-footer {
+  flex-shrink: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line, #e6e6e6);
+  margin-top: 4px;
+}
+
+.cart-subtotal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 600;
+  color: #141414;
+
+  .cart-subtotal-val {
+    font-size: 24px;
+  }
+}
+
+.cart-note {
+  font-size: 13.5px;
+  color: var(--ink-faint, #9a9a9a);
+  margin: 8px 0 18px;
+}
+
+.cart-btn {
+  width: 100%;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+  padding: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.cart-checkout {
+  background: #141414;
+  color: #fff;
+  border: 1px solid #141414;
+  margin-bottom: 10px;
+
+  &:hover { background: #000; transform: translateY(-1px); }
+}
+
+.cart-viewcart {
+  background: #fff;
+  color: #141414;
+  border: 1px solid var(--line, #d9d9d9);
+
+  &:hover { border-color: #141414; }
+}
+
+.cart-continue {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--ink-soft, #4a4a4a);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 16px 0 4px;
+  cursor: pointer;
+
+  &:hover { color: #141414; }
+}

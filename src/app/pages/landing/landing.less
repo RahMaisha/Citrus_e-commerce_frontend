@@ -1,0 +1,1072 @@
+.avatar-insp {
+  width: 128px; height: 128px;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: -50% -50%;
+}
+.instructor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 400px;
+  gap: 14px;
+  .avatar {
+    width: 192px; height: 192px;
+  }
+  .info {
+
+    .name { font-weight: 700;  }
+  }
+}
+// Canonical section title — every landing section (Category, Women's Fashion,
+// New Arrivals, Sale) uses this exact treatment so all titles are the same
+// size, weight, colour, spacing, and centre alignment.
+.section-head {
+  margin: 56px 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  h2 {
+    position: relative;
+    margin: 0;
+    padding-bottom: 14px;
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.2px;
+    color: var(--ink, #141414);
+    text-transform: none;
+
+    /* Fine accent rule under every section title. */
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 2px;
+      border-radius: var(--radius-pill, 999px);
+      background: var(--ink, #141414);
+    }
+  }
+}
+
+// Section titles that are themselves the "view all" affordance (New Arrivals,
+// Sale) -- clicking the heading navigates straight to the filtered listing,
+// so there's no separate subtitle or "View more" link to maintain.
+.section-title-link {
+  text-decoration: none;
+  cursor: pointer;
+
+  h2 { transition: opacity var(--dur-fast) var(--ease); }
+
+  &:hover h2 { opacity: 0.65; }
+}
+
+.course {
+  background: rgba(255,255,255,.04);
+  .thumb {
+    height: 140px;
+    border-radius: 8px;
+    background:
+      linear-gradient(135deg, rgba(237, 125, 41, 0.68), rgba(255, 201, 0, 0.22));
+    margin-bottom: 10px;
+  }
+  .course-body {
+    display: grid;
+    gap: 6px;
+  }
+  .title { font-weight: 700;  }
+  .meta { color: var(--muted); font-size: 14px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .price {
+    margin-top: 8px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    margin: 0 auto;
+    padding: 6px 5px;
+  }
+  .section-head {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+  .vision-text{
+    text-align: center;
+  }
+}
+.w-md-60 {
+  width: 100%; /* Default: full width on small screens */
+}
+
+@media (min-width: 768px) {
+  .w-md-60 {
+    width: 60% !important;
+  }
+}
+
+/* Padding start (left) on medium screens and above */
+.ps-sm-4 {
+  padding-left: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .ps-sm-4 {
+    padding-left: 0 !important; /* Bootstrap spacing scale */
+  }
+}
+
+
+
+.translate-x-md-48{
+  transform: translateX(0)
+}
+@media (min-width: 768px) {
+  .translate-x-md-48 {
+    transform: translateX(-48px) !important; /* Switch to row on medium+ screens */
+  }
+}
+
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 400px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.products-grid-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 40px;
+  width: 100%;
+  background: var(--surface-2, #faf7f2);
+  color: var(--ink-faint, #9a8f82);
+  border: 1px dashed var(--line, #ece4d8);
+  border-radius: var(--radius-md, 12px);
+  font-size: 15px;
+
+  nz-icon { font-size: 26px; color: var(--primary, #1a1a1a); }
+}
+
+/* -------------------------------------------------------------------------
+ * Loading skeletons — shimmer placeholders that mirror the product-card
+ * shape, so the rail keeps its layout while data loads instead of flashing
+ * a bare "Loading..." string.
+ * ---------------------------------------------------------------------- */
+.skeleton-card {
+  border: 1px solid var(--line, #ece4d8);
+  border-radius: var(--radius-md, 12px);
+  padding: 12px;
+  background: var(--surface, #fff);
+}
+
+.sk {
+  position: relative;
+  overflow: hidden;
+  background: #efe8df;
+  border-radius: 6px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    animation: skShimmer 1.3s infinite;
+  }
+}
+
+.sk-img {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm, 8px);
+  margin-bottom: 14px;
+}
+
+.sk-line {
+  height: 13px;
+  margin-top: 9px;
+}
+
+.sk-line-sm { width: 40%; }
+.sk-line-price { width: 55%; height: 16px; }
+
+@keyframes skShimmer {
+  100% { transform: translateX(100%); }
+}
+
+// Borderless, full-bleed treatment -- matches .category-card exactly (no
+// card border/background/padding/shadow, just the photo + plain text below).
+.product {
+  border-radius: 0;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-shadow: none;
+  transition: transform var(--dur) var(--ease);
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  .product-img-wrap {
+    position: relative;
+    border-radius: 0;
+    overflow: hidden;
+    aspect-ratio: 3200 / 4073;
+    background: var(--surface-2, #f5f5f5);
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur) var(--ease);
+    }
+  }
+
+  // Second product photo crossfades in on hover (when the product has one).
+  .product-img-hover {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  &:hover .product-img-hover {
+    opacity: 1;
+  }
+
+  &:hover .product-img-wrap img {
+    transform: scale(1.07);
+  }
+
+  .product-id {
+    color: var(--ink-faint, #aaa);
+    font-size: 12px;
+    letter-spacing: 0.4px;
+  }
+
+  .product-name {
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 4px;
+    display: block;
+    color: var(--ink, #1a1008);
+  }
+
+  .product-price {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: var(--primary);
+  }
+}
+
+/* Star-rating chip on the product card meta row — small pill so the number
+   reads as a considered UI element, not raw text next to an icon. */
+.product .rating-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill, 999px);
+  background: var(--surface-3, #fbf1e3);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink, #1a1008);
+
+  nz-icon { color: var(--primary, #1a1a1a); font-size: 13px; }
+}
+
+/* ---------------------------------------------------------------------
+ * Promo banner (before Sale) -- full-bleed image, no text overlay (the
+ * copy is baked into the artwork). Uses the source image's own 2560:900
+ * aspect ratio on desktop/tablet. On phones that ratio renders too short
+ * for the baked-in text to stay readable, so it switches to a taller crop
+ * (object-fit: cover zooms into the centered text, trimming the flanking
+ * side photos instead of shrinking the whole banner).
+ * ------------------------------------------------------------------- */
+.promo-banner {
+  margin-top: 40px;
+}
+
+.promo-banner-link {
+  display: block;
+  line-height: 0;
+}
+
+.promo-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2560 / 900;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 700px) {
+  .promo-banner-img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * Half banner duo -- two matched lifestyle shots (1270x900 source) laid
+ * side by side, each full-bleed with copy baked into the artwork. Stacks
+ * on mobile like the other banner sections.
+ * ------------------------------------------------------------------- */
+.banner-duo {
+  display: flex;
+  margin-top: 40px;
+}
+
+.banner-duo-link {
+  display: block;
+  flex: 1 1 50%;
+  line-height: 0;
+}
+
+.banner-duo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1270 / 900;
+  object-fit: cover;
+}
+
+@media (max-width: 700px) {
+  .banner-duo {
+    flex-direction: column;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * As Featured In -- press-logo "wordmark wall", style
+ * reference: a row of monochrome outlet wordmarks on a cream panel. No
+ * licensed logo files exist, so each name gets a distinct typographic
+ * treatment (.logo-style-*) to stand in for a real logo; swap any of them
+ * for an <img> once real logo assets are supplied.
+ * ------------------------------------------------------------------- */
+.featured-in-section {
+  background: var(--surface-2, #f5f5f5);
+  padding: 76px 5%;
+  text-align: center;
+}
+
+.featured-in-label {
+  color: var(--ink-faint, #8a8a8a);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  margin-bottom: 36px;
+}
+
+.featured-in-row {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 40px 64px;
+}
+
+// No licensed press-logo files exist, so each outlet renders as a plain
+// typographic wordmark instead of an <img> — dimmed until hover, matching
+// the standard "as featured in" wall treatment, tuned for B&W.
+.featured-in-wordmark {
+  font-family: var(--font-display, 'Montserrat', sans-serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--ink, #141414);
+  opacity: 0.45;
+  transition: opacity var(--dur) var(--ease);
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .featured-in-row {
+    gap: 28px 40px;
+  }
+  .featured-in-wordmark {
+    font-size: 16px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 3.2 Promotional pop-up
+ * ------------------------------------------------------------------- */
+.promo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(10, 6, 3, 0.65);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* Single full-bleed image — copy is baked into the artwork itself, no
+ * separate text/form panel. */
+.promo-popup-v2 {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  max-height: 90vh;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  line-height: 0;
+}
+
+.promo-close-v2 {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  color: #141414;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  &:hover { opacity: 0.7; }
+}
+
+.promo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+@media (max-width: 680px) {
+  .promo-close-v2 {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 3.3 Hero slider — style reference: Aarong (full-bleed photo, bottom-left
+ * caption over a dark scrim, minimal chevron arrows, no boxed columns).
+ *
+ * RECOMMENDED SOURCE IMAGE SIZE (brief for the photography/design team):
+ *   Desktop crop : 1920 x 800px  (~2.4:1 cinematic ratio), sRGB, JPG or WebP,
+ *                  80–85% quality, aim for < 300KB per image.
+ *   Mobile crop  : 1080 x 1350px (4:5 portrait) if a separate crop is shot —
+ *                  otherwise the same desktop image is auto-cropped via
+ *                  object-fit: cover, so keep the subject roughly centered.
+ *   Keep the bottom-left third relatively uncluttered — that's where the
+ *   caption + button sit on top of the image.
+ * ------------------------------------------------------------------- */
+/* Sized to ethnicity.in's actual live hero measurement: 1905 x 645px at a
+ * 1920px viewport (≈2.95:1), not a viewport-height sliver. */
+.hero-v2 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.95 / 1;
+  min-height: 380px;
+  max-height: 680px;
+  overflow: hidden;
+}
+
+.hero-v2-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  /* Bias the crop toward the top ~1/5 of the frame — our source photos are
+   * square (2000x2000) and the hero is a wide short band, so "center center"
+   * was cropping heads out of frame entirely. Lower the % here if a given
+   * slide's subject still gets cut off, since this is a per-image judgment
+   * call, not something CSS alone can get perfectly right for every photo. */
+  background-position: center 20%;
+  opacity: 0;
+  visibility: hidden;
+
+  &.active {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.hero-v2-slide-content {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+
+  &.active {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+// Dedicated 1080x1350 (4:5) portrait crops replace the desktop background
+// below 768px instead of letting object-fit:cover auto-crop the wide image.
+.hero-v2-slide-mobile {
+  display: none;
+  background-position: center top;
+}
+
+@media (max-width: 768px) {
+  .hero-v2-slide-desktop { display: none; }
+  .hero-v2-slide-mobile { display: block; }
+}
+
+.hero-v2-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(20, 12, 6, 0.62) 0%, rgba(20, 12, 6, 0.10) 48%, rgba(20, 12, 6, 0) 72%),
+    linear-gradient(90deg, rgba(20, 12, 6, 0.35) 0%, rgba(20, 12, 6, 0) 45%);
+}
+
+.hero-v2-caption {
+  position: absolute;
+  left: 6%;
+  bottom: 10%;
+  z-index: 2;
+  max-width: 620px;
+  color: white;
+}
+
+.hero-v2-eyebrow {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 14px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.hero-v2-tagline {
+  font-family: var(--font-display, 'Montserrat', sans-serif);
+  font-size: clamp(42px, 5.4vw, 68px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.2px;
+  color: #fff;
+  margin: 0 0 16px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55), 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.hero-v2-subtitle {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 28px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.hero-v2-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-v2-cta {
+  box-sizing: border-box;
+  background: #fff;
+  color: var(--ink, #1a1008);
+  border: 1px solid #fff;
+  border-radius: var(--radius-sm, 8px);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 11px 24px;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+
+  &:hover {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  &:active { transform: translateY(0); }
+}
+
+.hero-v2-cta-outline {
+  background: var(--primary, #1a1a1a);
+  border: 1px solid var(--primary, #1a1a1a);
+  color: white;
+
+  &:hover {
+    background: var(--primary-deep, #000000);
+    border-color: var(--primary-deep, #000000);
+    color: white;
+  }
+}
+
+.hero-v2-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease), background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateY(-50%) scale(1.06);
+  }
+}
+
+.hero-v2:hover .hero-v2-nav {
+  opacity: 0.9;
+}
+
+.hero-v2-nav-left { left: 18px; }
+.hero-v2-nav-right { right: 18px; }
+
+.hero-v2-dots {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+
+.hero-v2-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill, 999px);
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 0;
+  transition: width var(--dur) var(--ease), background var(--dur) var(--ease);
+
+  &:hover { background: rgba(255, 255, 255, 0.8); }
+
+  &.active {
+    background: white;
+    width: 26px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-v2 {
+    aspect-ratio: 4 / 5;
+    min-height: 420px;
+    max-height: 560px;
+  }
+  .hero-v2-caption {
+    left: 5%;
+    right: 5%;
+    bottom: 12%;
+    max-width: none;
+  }
+  // Touch devices swipe the slider instead (see onHeroTouchStart/End in
+  // landing.ts) -- the hover-gated arrow buttons don't make sense on touch,
+  // so hide them rather than pinning them somewhere always-visible.
+  .hero-v2-nav {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 3.4 Category / Sub Category -- square-frame cards in a scrollable rail
+ * with left/right arrow buttons, style reference: multi-category banner
+ * strip (Women / Men / Kids / Home Decor square photo cards).
+ * ------------------------------------------------------------------- */
+// Arrows float on top of the row's edges (style reference: kalki/ethnicity
+// carousels) instead of sitting beside it as separate flex columns, so the
+// row itself uses the full container width.
+.scroll-row-wrap {
+  position: relative;
+  margin: 20px 0 8px;
+}
+
+.scroll-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  padding-bottom: 4px;
+
+  /* Keep the rail usable without a visible scrollbar cluttering the design --
+     the arrow buttons are the primary way to move it. */
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Full-bleed overlay tile — style reference: ethnicity.in "multicolumn-card"
+ * (natural image ratio 3200x4073 ≈ 0.786, no card border/radius/shadow,
+ * white caption overlaid on the lower third of the photo). No boxed white
+ * card behind the label. flex-grow:1 lets tiles stretch to fill the row
+ * when there are fewer than the current breakpoint's N (avoids a lopsided
+ * gap in front of the right scroll arrow), capped by max-width. N-per-view
+ * itself is set by flex-basis below and tapers at each breakpoint (see the
+ * "Responsive N-per-view" block after .product-scroll) so a tile is always
+ * shown whole -- never cut off -- on any screen width/resolution. */
+.category-card {
+  position: relative;
+  flex: 1 0 calc((100% - 4 * 16px) / 5);
+  max-width: 400px;
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+  transition: transform var(--dur) var(--ease);
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.category-card-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3200 / 4073;
+  background: var(--surface-2, #f8f4f1);
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+}
+
+// Women's Fashion sub-category rail -- frame matches the subs/ photos'
+// native size exactly (428x760, 9:16 portrait) instead of the main Category
+// row's ratio.
+.category-card-sm .category-card-img {
+  aspect-ratio: 428 / 760;
+}
+
+.category-card:hover .category-card-img img {
+  transform: scale(1.06);
+}
+
+.category-tile-soon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 12, 6, 0.5);
+  backdrop-filter: blur(1px);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+// Floats over the row's edge on top of the images -- style reference:
+// kalki/ethnicity carousels, where the arrow sits half-in/half-out of the
+// first & last tile instead of occupying its own column beside the rail.
+.scroll-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line, #ece4d8);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink, #150c06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md, 0 4px 16px rgba(0, 0, 0, 0.16));
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+
+  &:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: var(--shadow-lg, 0 6px 20px rgba(0, 0, 0, 0.22));
+  }
+
+  &:active { transform: translateY(-50%) scale(0.96); }
+}
+
+.scroll-arrow-left { left: 8px; }
+.scroll-arrow-right { right: 8px; }
+
+// Sub Category ("Women's Fashion") reuses the canonical .section-head h2 size —
+// no override, so it matches every other section title exactly. Generous top
+// margin so it breathes below the Category rail above it.
+.sub-category-head {
+  margin-top: 76px;
+}
+
+/* ---------------------------------------------------------------------
+ * 3.5 New Arrivals -- stock badge
+ * ------------------------------------------------------------------- */
+.stock-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+  color: #2f8f4e;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill, 999px);
+  letter-spacing: 0.3px;
+  box-shadow: var(--shadow-xs);
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2f8f4e;
+  }
+
+  &.out {
+    color: #c0392b;
+    &::before { background: #c0392b; }
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * 3.6 Sale -- horizontal product rail, same card as New Arrivals, arrows
+ * beside the row (reuses .scroll-row-wrap/.scroll-arrow from Category, 3.4).
+ * ------------------------------------------------------------------- */
+.products-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// Same basis as the Category tiles -- New Arrivals & Sale now match,
+// growing to fill the row when there are too few cards (see .category-card).
+.product-scroll {
+  flex: 1 0 calc((100% - 4 * 16px) / 5);
+  max-width: 400px;
+  scroll-snap-align: start;
+}
+
+/* ---------------------------------------------------------------------
+ * Responsive N-per-view -- every rail (Category, Sub Category, Home Decor,
+ * New Arrivals, Sale) tapers from 5 full tiles on wide desktops down to 1
+ * on small phones. Percentage-based flex-basis (not fixed px) so a tile is
+ * always shown whole -- never cut off -- regardless of the exact screen
+ * width/resolution; the arrows scroll one tile at a time (see
+ * Landing.scrollByAmount).
+ * ------------------------------------------------------------------- */
+@media (max-width: 1399px) {
+  .category-card,
+  .category-card-sm,
+  .product-scroll {
+    flex-basis: calc((100% - 3 * 16px) / 4); // 4 per view
+  }
+}
+
+@media (max-width: 1099px) {
+  .category-card,
+  .category-card-sm,
+  .product-scroll {
+    flex-basis: calc((100% - 2 * 16px) / 3); // 3 per view
+  }
+}
+
+@media (max-width: 899px) {
+  .category-card,
+  .category-card-sm,
+  .product-scroll {
+    flex-basis: calc((100% - 1 * 16px) / 2); // 2 per view
+    max-width: none;
+  }
+}
+
+// Kalki/ethnicity mobile reference always keeps 2 tiles per row, even on the
+// smallest phones -- so the max-width:899px rule above (2 per view) is the
+// floor; no further "1 per view" tier.
+
+.sale-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #141414;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill, 999px);
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.product-original-price {
+  margin-left: 8px;
+  color: var(--ink-faint, #aaa);
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+/* ---------------------------------------------------------------------
+ * 3.8 Trust & conversion elements -- four bordered cards in a row, sitting
+ * just above the footer (style reference: a bordered promo-tile strip --
+ * eyebrow label + icon + bold line, black outline instead of a colour accent
+ * to match the site's B&W theme).
+ * ------------------------------------------------------------------- */
+.trust-banner {
+  padding: 8px 5% 64px;
+}
+
+.trust-banner-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.trust-badge {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px;
+  border: 1.5px solid var(--ink, #141414);
+  border-radius: var(--radius-md, 12px);
+  white-space: nowrap;
+}
+
+.trust-badge-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--ink, #141414);
+}
+
+.trust-badge-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  [nz-icon] {
+    font-size: 24px;
+    color: var(--ink, #141414);
+  }
+}
+
+@media (max-width: 768px) {
+  .trust-banner {
+    padding: 4px 4% 48px;
+  }
+  .trust-banner-inner {
+    gap: 14px;
+  }
+  // 2-up grid (was one full-width row per badge) -- compresses the 4 trust
+  // badges to 2 lines instead of 4 on phones.
+  .trust-badge {
+    flex: 1 1 calc(50% - 7px);
+    padding: 14px 12px;
+    gap: 8px;
+    white-space: normal;
+  }
+  .trust-badge-eyebrow {
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+  .trust-badge-icon [nz-icon] {
+    font-size: 20px;
+  }
+  // N-per-view at this width is handled by the max-width:899px breakpoint
+  // above (see "Responsive N-per-view" -- floor is 2 per row); just shrink
+  // the arrow buttons so they don't overwhelm a narrow phone-width tile.
+  .scroll-arrow {
+    width: 34px;
+    height: 34px;
+  }
+
+  // Badges shrink to match -- at the full 12px/11px sizing they crowded out
+  // most of a 130-160px-wide card.
+  .stock-badge, .sale-badge {
+    top: 8px;
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+  .stock-badge { left: 8px; }
+  .sale-badge { right: 8px; }
+}

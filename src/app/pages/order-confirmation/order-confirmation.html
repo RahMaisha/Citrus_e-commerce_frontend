@@ -1,0 +1,80 @@
+<div class="container oc-page">
+  @if (order) {
+    <div class="oc-success">
+      <span nz-icon nzType="check-circle" nzTheme="fill" class="oc-check"></span>
+      <h1>Thank you — your order is placed!</h1>
+      <p class="oc-sub">Order <strong>#{{ order.order_number }}</strong> · {{ order.placed_at | date:'d MMM y, h:mm a' }}</p>
+      <p class="oc-note">We'll call or message you at <strong>{{ order.delivery.phone }}</strong> to confirm delivery. Pay in cash when it arrives.</p>
+    </div>
+
+    <div class="oc-layout">
+      <div class="oc-items">
+        <h3>Order Summary</h3>
+        @for (item of order.items; track item.sku) {
+          <div class="oc-item">
+            <div class="oc-item-info">
+              <span class="oc-item-name">{{ item.product_name }}</span>
+              <span class="oc-item-attrs">{{ [item.colour, item.size, item.material, item.pattern].join(' / ') }}</span>
+            </div>
+            <span class="oc-item-qty">×{{ item.quantity }}</span>
+            <span class="oc-item-total">{{ item.line_total | currency:'৳' }}</span>
+          </div>
+        }
+        <!-- Full breakdown, same line-up as the checkout summary — nothing
+             folded into the total without being itemised here, so the
+             receipt never looks like it's hiding a charge. -->
+        <div class="oc-totals">
+          <div class="oc-total-line"><span>Subtotal</span><span>{{ order.subtotal | currency:'৳' }}</span></div>
+          @if (order.discount_total > 0) {
+            <div class="oc-total-line"><span>Discount</span><span>−{{ order.discount_total | currency:'৳' }}</span></div>
+          }
+          <div class="oc-total-line"><span>Shipping</span><span>{{ order.shipping_total === 0 ? 'FREE' : (order.shipping_total | currency:'৳') }}</span></div>
+          @if (order.vat_total > 0) {
+            <div class="oc-total-line"><span>VAT</span><span>{{ order.vat_total | currency:'৳' }}</span></div>
+          }
+          @if (order.tax_total > 0) {
+            <div class="oc-total-line"><span>Tax</span><span>{{ order.tax_total | currency:'৳' }}</span></div>
+          }
+          @if (order.gateway_fee_charged_to_customer && order.gateway_fee > 0) {
+            <div class="oc-total-line"><span>Payment fee</span><span>{{ order.gateway_fee | currency:'৳' }}</span></div>
+          }
+          @if (order.gift_card_total > 0) {
+            <div class="oc-total-line"><span>Gift card</span><span>−{{ order.gift_card_total | currency:'৳' }}</span></div>
+          }
+          <div class="oc-total-line oc-grand"><span>Total</span><span>{{ order.grand_total | currency:'৳' }}</span></div>
+          @if (order.gift_card_total > 0 && order.grand_total > 0) {
+            <!-- The gift card never covers delivery, so a "fully covered"
+                 order can still have an amount due at the door. Saying so
+                 here avoids a surprise when the courier arrives. -->
+            <p class="oc-giftcard-note">
+              Paid by gift card: {{ order.gift_card_total | currency:'৳' }}.
+              {{ order.grand_total | currency:'৳' }} is due on delivery.
+            </p>
+          }
+          @if (order.gift_card_total > 0 && order.grand_total === 0) {
+            <p class="oc-giftcard-note">Fully paid by gift card — nothing to pay on delivery.</p>
+          }
+        </div>
+      </div>
+
+      <div class="oc-delivery">
+        <h3>Delivery Details</h3>
+        <p class="oc-delivery-name">{{ order.delivery.name }}</p>
+        <p>{{ order.delivery.phone }}</p>
+        <p>{{ order.delivery.address }}, {{ order.delivery.city }}</p>
+        <p class="oc-payment">Payment: Cash on Delivery</p>
+      </div>
+    </div>
+
+    <div class="oc-actions">
+      <a routerLink="/" class="oc-shop-btn">Continue Shopping</a>
+    </div>
+  } @else {
+    <div class="oc-fallback">
+      <span nz-icon nzType="check-circle" nzTheme="fill" class="oc-check"></span>
+      <h1>Your order has been placed!</h1>
+      <p>We'll be in touch shortly to confirm delivery.</p>
+      <a routerLink="/" class="oc-shop-btn">Continue Shopping</a>
+    </div>
+  }
+</div>

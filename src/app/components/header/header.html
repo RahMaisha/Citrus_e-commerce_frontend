@@ -1,0 +1,181 @@
+
+<div class="w-100" [class.search-mode]="searchOpen" nz-flex nzAlign="center" nzGap="small" nzJustify="space-between">
+  <div class="pointer" routerLink="/">
+    <img src="logo.png" height="46" class="brand-logo" style="margin: 4px 0 ">
+  </div>
+
+  <!-- Desktop Start — custom nav with H&M-style dark mega panels -->
+  <nav class="mega-nav flex-fill d-none d-md-flex justify-content-center" (mouseleave)="scheduleClose()">
+    <a class="mega-nav-link" routerLink="/" routerLinkActive="is-active"
+       [routerLinkActiveOptions]="{ exact: true }" (mouseenter)="closeMega()">Home</a>
+    @for (cat of categoryService.categoryTree(); track cat.id) {
+      <a class="mega-nav-link"
+         routerLinkActive="is-active"
+         [class.is-active]="activeMega === cat.id"
+         [class.sale-item]="cat.slug === 'sale'"
+         [routerLink]="['/category', cat.slug]"
+         (mouseenter)="openMega(cat)"
+         (click)="closeMega()">
+        {{ cat.name }}
+        @if (cat.status !== 'active') { <small class="nav-soon">(Soon)</small> }
+      </a>
+    }
+  </nav>
+
+  <!-- Mega panels -->
+  @for (cat of categoryService.categoryTree(); track cat.id) {
+    @if (cat.children && cat.children.length) {
+      <div class="mega-panel d-none d-md-block"
+           [class.open]="activeMega === cat.id"
+           (mouseenter)="openMega(cat)"
+           (mouseleave)="scheduleClose()">
+        <div class="mega-panel-inner">
+          <div class="mega-list">
+            <a class="mega-list-all" [routerLink]="['/category', cat.slug]" (click)="closeMega()">All {{ cat.name }}</a>
+            @for (child of cat.children; track child.id) {
+              <a class="mega-list-link" [routerLink]="['/category', cat.slug, child.slug]" (click)="closeMega()">{{ child.name }}</a>
+            }
+          </div>
+          <a class="mega-feature" [routerLink]="['/category', cat.slug]" (click)="closeMega()"
+             style="background-image:url('products/SR01_1.jpeg')">
+            <span class="mega-feature-label">New Arrivals</span>
+          </a>
+          <a class="mega-feature" [routerLink]="['/category', cat.slug]" (click)="closeMega()"
+             style="background-image:url('products/a1.jpg.jpeg')">
+            <span class="mega-feature-label">Editor's Picks</span>
+          </a>
+        </div>
+      </div>
+    }
+  }
+  <div class="d-none d-md-flex gap-3 align-items-center icon-cluster">
+    <!-- Icon toggles an inline input; submitting navigates to /search?q=… ,
+         which ProductList reads and passes to GET /api/search. -->
+    @if (searchOpen) {
+      <div class="header-search-wrap">
+        <form class="header-search" (ngSubmit)="submitSearch()">
+          <button type="submit" class="header-search-leading" aria-label="Submit search">
+            <nz-icon nzType="search"></nz-icon>
+          </button>
+          <input #searchInput class="header-search-input" type="search" name="q"
+                 [(ngModel)]="searchTerm" (ngModelChange)="onSearchTermChange()"
+                 placeholder="Search for sarees, abayas, jewellery…"
+                 aria-label="Search products" (keydown.escape)="closeSearch()" autocomplete="off">
+          <button type="button" class="header-search-close" (click)="closeSearch()" aria-label="Close search">
+            <nz-icon nzType="close"></nz-icon>
+          </button>
+        </form>
+
+        @if (suggestions.length) {
+          <div class="header-search-suggestions">
+            @for (s of suggestions; track s.slug) {
+              <button type="button" class="header-suggestion-row" (click)="goToSuggestion(s.slug)">
+                @if (s.image) {
+                  <img [src]="s.image" [alt]="s.name" class="header-suggestion-img">
+                } @else {
+                  <span class="header-suggestion-img header-suggestion-img-empty"></span>
+                }
+                <span class="header-suggestion-name">{{ s.name }}</span>
+                @if (s.price !== null) {
+                  <span class="header-suggestion-price">{{ s.price | currency:'৳' }}</span>
+                }
+              </button>
+            }
+          </div>
+        }
+      </div>
+    } @else {
+      <button nz-button nzType="link" nzSize="large" (click)="openSearch()" aria-label="Search">
+        <nz-icon nzType="search"></nz-icon>
+      </button>
+    }
+    <button nz-button nzType="link" routerLink="/account" nzSize="large" aria-label="Sign in or register">
+      <nz-icon nzType="user"></nz-icon>
+    </button>
+    <nz-badge [nzCount]="wishlistService.count()" [nzOverflowCount]="99">
+      <button nz-button nzType="link" routerLink="/wishlist" nzSize="large" aria-label="Favourites">
+        <nz-icon nzType="heart"></nz-icon>
+      </button>
+    </nz-badge>
+    <nz-badge [nzCount]="cartService.count()" [nzOverflowCount]="99">
+      <button nz-button nzType="link" (click)="cartService.openDrawer()" nzSize="large" aria-label="Open cart">
+        <nz-icon nzType="shopping-cart"></nz-icon>
+      </button>
+    </nz-badge>
+  </div>
+  <!-- Desktop End -->
+
+  <!-- Mobile Start -->
+  <div class="d-block d-md-none flex-fill"></div>
+  <div class="d-block d-md-none d-flex gap-2">
+    <button nz-button nzType="default" nzShape="circle" nzSize="large" routerLink="/account" aria-label="Sign in or register">
+      <nz-icon nzType="user"></nz-icon>
+    </button>
+    <nz-badge [nzCount]="wishlistService.count()" [nzOverflowCount]="99">
+      <button nz-button nzType="default" nzShape="circle" nzSize="large" routerLink="/wishlist" aria-label="Favourites">
+        <nz-icon nzType="heart"></nz-icon>
+      </button>
+    </nz-badge>
+    <nz-badge [nzCount]="cartService.count()" [nzOverflowCount]="99">
+      <button nz-button nzType="default" nzShape="circle" nzSize="large" (click)="cartService.openDrawer()" aria-label="Open cart">
+        <nz-icon nzType="shopping-cart"></nz-icon>
+      </button>
+    </nz-badge>
+    <button nz-button  nzType="default" nzShape="circle" nzSize="large" (click)="isCollapsed = !isCollapsed">
+      <nz-icon nzType="menu"></nz-icon>
+    </button>
+  </div>
+  <nz-drawer
+    [nzVisible]="isCollapsed"
+    nzPlacement="right"
+    nzClosable="true"
+    (nzOnClose)="isCollapsed = false"
+  >
+    <div *nzDrawerContent>
+
+      <ul nz-menu nzMode="inline" (nzClick)="isCollapsed = false" >
+        <li nz-menu-item routerLink="/">Home</li>
+        @for (cat of categoryService.categoryTree(); track cat.id) {
+          @if (cat.children && cat.children.length) {
+            <!-- Match the desktop nav, which flags a not-yet-live category. -->
+            <li nz-submenu [nzTitle]="cat.status !== 'active' ? cat.name + ' (Soon)' : cat.name">
+              <ul>
+                @for (child of cat.children; track child.id) {
+                  @if (child.children && child.children.length) {
+                    <li nz-submenu [nzTitle]="child.name">
+                      <ul>
+                        @for (leaf of child.children; track leaf.id) {
+                          <li nz-menu-item [routerLink]="['/category', cat.slug, child.slug, leaf.slug]">{{ leaf.name }}</li>
+                        }
+                      </ul>
+                    </li>
+                  } @else {
+                    <li nz-menu-item [routerLink]="['/category', cat.slug, child.slug]">
+                      {{ child.name }}
+                      @if (child.status !== 'active') { (Soon) }
+                    </li>
+                  }
+                }
+              </ul>
+            </li>
+          } @else if (cat.status === 'active') {
+            <li nz-menu-item [routerLink]="['/category', cat.slug]">{{ cat.name }}</li>
+          } @else {
+            <li nz-menu-item [routerLink]="['/category', cat.slug]">{{ cat.name }} (Soon)</li>
+          }
+        }
+        <!-- Sale now comes from the menu tree above, so no hard-coded entry here. -->
+        <li class="drawer-search-item">
+          <form class="header-search drawer-search" (ngSubmit)="submitSearch(); isCollapsed = false">
+            <input class="header-search-input" type="search" name="q" [(ngModel)]="searchTerm"
+                   placeholder="Search products…" aria-label="Search products">
+            <button nz-button nzType="link" type="submit" aria-label="Submit search">
+              <nz-icon nzType="search"></nz-icon>
+            </button>
+          </form>
+        </li>
+      </ul>
+    </div>
+  </nz-drawer>
+  <!-- Mobile End -->
+</div>

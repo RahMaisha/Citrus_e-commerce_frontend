@@ -1,0 +1,290 @@
+<div class="co-page">
+  <div class="container co-container">
+
+    <!-- Empty cart state -->
+    <div *ngIf="cartItems.length === 0" class="empty-state">
+      <span nz-icon nzType="shopping-cart" nzTheme="outline" class="empty-icon"></span>
+      <h2>Your cart is empty</h2>
+      <p>Looks like you haven't added anything yet.</p>
+      <button nz-button nzType="primary" nzSize="large" routerLink="/">Continue Shopping</button>
+    </div>
+
+    <!-- Checkout layout -->
+    <div *ngIf="cartItems.length > 0">
+      <h1 class="co-title">Checkout</h1>
+      <nz-row [nzGutter]="[{ xs: 0, sm: 0, md: 0, lg: 40 }, 32]">
+
+        <!-- LEFT: Delivery form -->
+        <nz-col [nzXs]="24" [nzLg]="14">
+          <form nz-form nzLayout="vertical" [formGroup]="form" class="co-form">
+
+            <!-- Contact -->
+            <div class="form-section">
+              <h3 class="section-title">Contact Information</h3>
+              <nz-row [nzGutter]="16">
+                <nz-col [nzXs]="24" [nzSm]="12">
+                  <nz-form-item>
+                    <nz-form-label [nzRequired]="true" nzFor="fullName">Full Name</nz-form-label>
+                    <nz-form-control [nzErrorTip]="'Name is required'">
+                      <input id="fullName" nz-input formControlName="fullName" placeholder="e.g. Jane Doe" nzSize="large" />
+                    </nz-form-control>
+                  </nz-form-item>
+                </nz-col>
+                <nz-col [nzXs]="24" [nzSm]="12">
+                  <nz-form-item>
+                    <nz-form-label [nzRequired]="true" nzFor="phone">Phone Number</nz-form-label>
+                    <nz-form-control [nzErrorTip]="'Enter a valid phone number'">
+                      <input id="phone" nz-input formControlName="phone" placeholder="01XXXXXXXXX" nzSize="large" type="tel" />
+                    </nz-form-control>
+                  </nz-form-item>
+                </nz-col>
+                <nz-col [nzXs]="24">
+                  <nz-form-item>
+                    <nz-form-label nzFor="email">Email Address <span class="field-optional">(optional)</span></nz-form-label>
+                    <nz-form-control [nzErrorTip]="'Enter a valid email address'">
+                      <input id="email" nz-input formControlName="email" placeholder="you@example.com" nzSize="large" type="email" />
+                    </nz-form-control>
+                  </nz-form-item>
+                </nz-col>
+              </nz-row>
+            </div>
+
+            <!-- Delivery Address -->
+            <div class="form-section">
+              <h3 class="section-title">Delivery Address</h3>
+
+              <!-- Saved addresses (signed-in customers only) — pick one to fill
+                   the fields below instead of retyping it every order. -->
+              <div class="saved-address-picker" *ngIf="savedAddresses.length > 0">
+                <button
+                  type="button"
+                  class="saved-address-chip"
+                  *ngFor="let addr of savedAddresses"
+                  [class.active]="selectedAddressId === addr.id"
+                  (click)="selectAddress(addr.id!)">
+                  <span nz-icon nzType="environment" nzTheme="outline"></span>
+                  {{ addr.label || (addr.address_line | slice:0:28) }}
+                  <span *ngIf="addr.is_default" class="saved-address-default">Default</span>
+                </button>
+                <button
+                  type="button"
+                  class="saved-address-chip"
+                  [class.active]="selectedAddressId === 'new'"
+                  (click)="selectAddress('new')">
+                  <span nz-icon nzType="plus" nzTheme="outline"></span>
+                  New address
+                </button>
+              </div>
+
+              <nz-row [nzGutter]="16">
+                <nz-col [nzXs]="24">
+                  <nz-form-item>
+                    <nz-form-label [nzRequired]="true" nzFor="address">Street Address</nz-form-label>
+                    <nz-form-control [nzErrorTip]="'Address is required'">
+                      <input id="address" nz-input formControlName="address" placeholder="House, road, area" nzSize="large" />
+                    </nz-form-control>
+                  </nz-form-item>
+                </nz-col>
+                <nz-col [nzXs]="24">
+                  <nz-form-item>
+                    <nz-form-label nzFor="apartment">Apartment, Floor, Building <span class="field-optional">(optional)</span></nz-form-label>
+                    <nz-form-control>
+                      <input id="apartment" nz-input formControlName="apartment" placeholder="e.g. Flat 4B" nzSize="large" />
+                    </nz-form-control>
+                  </nz-form-item>
+                </nz-col>
+                <nz-col [nzXs]="24" [nzSm]="12">
+                  <nz-form-item>
+                    <nz-form-label [nzRequired]="true" nzFor="city">City / District</nz-form-label>
+                    <nz-form-control [nzErrorTip]="'City is required'">
+                      <input id="city" nz-input formControlName="city" placeholder="e.g. Dhaka" nzSize="large" />
+                    </nz-form-control>
+                  </nz-form-item>
+                </nz-col>
+                <nz-col [nzXs]="24" [nzSm]="12">
+                  <nz-form-item>
+                    <nz-form-label [nzRequired]="true" nzFor="postalCode">Postal Code</nz-form-label>
+                    <nz-form-control [nzErrorTip]="'Postal code is required'">
+                      <input id="postalCode" nz-input formControlName="postalCode" placeholder="e.g. 1212" nzSize="large" />
+                    </nz-form-control>
+                  </nz-form-item>
+                </nz-col>
+                <nz-col [nzXs]="24">
+                  <nz-form-item>
+                    <nz-form-label nzFor="notes">Delivery Notes <span class="field-optional">(optional)</span></nz-form-label>
+                    <nz-form-control>
+                      <textarea id="notes" nz-input formControlName="notes" placeholder="e.g. landmark, best time to deliver" [nzAutosize]="{ minRows: 2, maxRows: 4 }"></textarea>
+                    </nz-form-control>
+                  </nz-form-item>
+                </nz-col>
+              </nz-row>
+            </div>
+
+            <!-- Payment -->
+            <div class="form-section">
+              <h3 class="section-title">Payment Method</h3>
+              <div class="cod-box">
+                <span nz-icon nzType="wallet" nzTheme="outline" class="cod-icon"></span>
+                <div>
+                  <div class="cod-title">Cash on Delivery</div>
+                  <div class="cod-sub">Pay with cash when your order arrives at your door.</div>
+                </div>
+                <span nz-icon nzType="check-circle" nzTheme="fill" class="cod-check"></span>
+              </div>
+            </div>
+
+            <!-- Place Order -->
+            <button
+              nz-button
+              nzType="primary"
+              nzSize="large"
+              nzBlock
+              class="place-order-btn"
+              [nzLoading]="placing"
+              (click)="placeOrder()">
+              <span nz-icon nzType="lock" nzTheme="outline"></span>
+              Place Order · ৳{{ total | number:'1.0-0' }}
+            </button>
+
+          </form>
+        </nz-col>
+
+        <!-- RIGHT: Cart + Summary -->
+        <nz-col [nzXs]="24" [nzLg]="10">
+          <div class="summary-panel">
+
+            <h3 class="section-title">Your Order ({{ cartItems.length }} item{{ cartItems.length > 1 ? 's' : '' }})</h3>
+
+            <!-- Cart items -->
+            <div class="cart-items">
+              <div class="cart-item" *ngFor="let item of cartItems; let i = index">
+                <img [src]="item.image" [alt]="item.name" class="item-img" />
+                <div class="item-info">
+                  <div class="item-name">{{ item.name }}</div>
+                  <div class="item-meta">{{ item.color }} · Size {{ item.size }}</div>
+                  <div class="item-price">৳{{ item.price | number:'1.0-0' }}</div>
+                </div>
+                <div class="item-qty-ctrl">
+                  <button nz-button nzShape="circle" nzSize="small" (click)="updateQuantity(item, -1)">
+                    <span nz-icon nzType="minus"></span>
+                  </button>
+                  <span class="qty-num">{{ item.quantity }}</span>
+                  <button nz-button nzShape="circle" nzSize="small" (click)="updateQuantity(item, 1)">
+                    <span nz-icon nzType="plus"></span>
+                  </button>
+                </div>
+                <div class="item-line-total">৳{{ (item.price * item.quantity) | number:'1.0-0' }}</div>
+                <button nz-button nzType="text" nzDanger nzSize="small" (click)="removeItem(i)" class="remove-btn">
+                  <span nz-icon nzType="delete"></span>
+                </button>
+              </div>
+            </div>
+
+            <nz-divider></nz-divider>
+
+            <!-- Totals — rendered exactly as POST /api/checkout/quote returns
+                 them. Shipping/VAT/tax all come from backend settings and are
+                 never recomputed here. -->
+            <div class="totals">
+              <div class="total-row">
+                <span>Subtotal</span>
+                <span>৳{{ subtotal | number:'1.0-0' }}</span>
+              </div>
+              <div class="total-row" *ngIf="quote && quote.discount_total > 0">
+                <span>Discount</span>
+                <span>−৳{{ quote.discount_total | number:'1.0-0' }}</span>
+              </div>
+              <div class="total-row">
+                <span>Shipping</span>
+                <span *ngIf="!quote" class="muted">Calculated once you enter a city</span>
+                <span *ngIf="quote && shipping === 0"><nz-tag nzColor="success">FREE</nz-tag></span>
+                <span *ngIf="quote && shipping > 0">৳{{ shipping | number:'1.0-0' }}</span>
+              </div>
+              <div class="total-row" *ngIf="quote && quote.vat_total > 0">
+                <span>VAT</span>
+                <span>৳{{ quote.vat_total | number:'1.0-0' }}</span>
+              </div>
+              <div class="total-row" *ngIf="quote && quote.tax_total > 0">
+                <span>Tax</span>
+                <span>৳{{ quote.tax_total | number:'1.0-0' }}</span>
+              </div>
+              <div class="total-row" *ngIf="quote && quote.gateway_fee_charged_to_customer && quote.gateway_fee > 0">
+                <span>Payment fee</span>
+                <span>৳{{ quote.gateway_fee | number:'1.0-0' }}</span>
+              </div>
+              <div class="total-row gift-card-line" *ngIf="giftCardApplied > 0">
+                <span>Gift card</span>
+                <span>−৳{{ giftCardApplied | number:'1.0-0' }}</span>
+              </div>
+              <div class="total-row grand">
+                <span>Total</span>
+                <span class="grand-amount">৳{{ total | number:'1.0-0' }}</span>
+              </div>
+            </div>
+
+            <!-- Gift card. Deliberately sits below the totals: the card is
+                 applied to the order AFTER shipping and VAT are known, and
+                 offering it before a city has been entered would show a
+                 "remaining to pay" figure that then changes. -->
+            <div class="gift-card-box">
+              <div>
+                <div class="applied-card" *ngFor="let code of appliedGiftCards">
+                  <div>
+                    <span class="applied-code">{{ code }}</span>
+                    <span class="applied-note">Applied — ৳{{ giftCardApplied | number:'1.0-0' }} off</span>
+                  </div>
+                  <button type="button" class="link-remove" (click)="removeGiftCard(code)">Remove</button>
+                </div>
+
+                <!-- One card per order. When the limit is reached the field is
+                     hidden rather than left to fail on submit. -->
+                <!-- Always visible. It was behind a "Have a gift card?" link,
+                     which customers holding a card simply did not notice. -->
+                <div class="gift-card-entry" *ngIf="appliedGiftCards.length < maxGiftCards">
+                  <input type="text" nz-input placeholder="Gift card code"
+                         [(ngModel)]="giftCardInput" [ngModelOptions]="{standalone: true}"
+                         (keyup.enter)="applyGiftCard()"
+                         [disabled]="applyingGiftCard" maxlength="32" />
+                  <button nz-button nzType="default" type="button"
+                          (click)="applyGiftCard()"
+                          [nzLoading]="applyingGiftCard"
+                          [disabled]="!giftCardInput.trim()">Apply</button>
+                </div>
+
+                <p class="gift-card-error" *ngIf="giftCardError">{{ giftCardError }}</p>
+
+                <!-- A card the order didn't need is left unspent on purpose,
+                     since it would be consumed whole for a partial benefit. -->
+                <p class="gift-card-note" *ngIf="unusedGiftCards.length > 0">
+                  Your total is already covered, so
+                  {{ unusedGiftCards.join(', ') }} has not been used and is still valid.
+                </p>
+
+                <p class="gift-card-note warn" *ngIf="giftCardForfeit > 0">
+                  This card is worth more than your order. It can only be used once,
+                  so the remaining ৳{{ giftCardForfeit | number:'1.0-0' }} will be forfeited.
+                </p>
+
+                <p class="gift-card-note" *ngIf="giftCardApplied > 0 && total > 0">
+                  ৳{{ total | number:'1.0-0' }} left to pay on delivery
+                  (gift cards don't cover the delivery charge).
+                </p>
+              </div>
+            </div>
+
+            <div class="free-ship-note" *ngIf="quoting">Updating your total…</div>
+
+            <!-- Only shown once recovery has actually run and failed — a
+                 stale-but-recoverable line heals silently and never surfaces. -->
+            <div class="free-ship-note" *ngIf="availabilityChecked && !quoting && unsyncableItems.length > 0">
+              {{ unsyncableItems.length }} item(s) in your cart are no longer available.
+              Please remove them to continue.
+            </div>
+
+          </div>
+        </nz-col>
+
+      </nz-row>
+    </div>
+  </div>
+</div>

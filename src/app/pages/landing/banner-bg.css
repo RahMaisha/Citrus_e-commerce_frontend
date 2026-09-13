@@ -1,0 +1,75 @@
+
+
+/* --- Canvas --- */
+.ai-bg{
+  background: var(--bg);
+  position: relative;
+  height: 500px;           /* responsive height */
+  min-height: 260px;
+  max-height: 750px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ai-bg::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translateY(-50%);
+  background:
+    radial-gradient(circle, var(--dot1) 2px, transparent 2px) 0 0 / 30px 30px,
+    radial-gradient(circle, var(--dot2) 2px, transparent 2px) 15px 15px / 40px 40px;
+  opacity: 0.7;
+  animation: drift 10s linear infinite;
+  z-index: -1;
+}
+
+
+/* --- Flowing curved strands on the right --- */
+/*.ai-bg::after{*/
+/*  content:"";*/
+/*  position:absolute;*/
+/*  inset:-20% -40% -20% 35%;            !* keep it on the right side *!*/
+/*  !* thin stripes via repeating conic gradients, layered in purple & cyan *!*/
+/*  background:*/
+/*    repeating-conic-gradient(from 10deg,*/
+/*    var(--lineA) 0 .35deg, transparent .35deg 2deg),*/
+/*    repeating-conic-gradient(from -5deg,*/
+/*    var(--lineB) 0 .35deg, transparent .35deg 2.6deg);*/
+/*  !* clip those stripes into a swooshing ring using a mask *!*/
+/*  -webkit-mask:*/
+/*    radial-gradient(120% 120% at 110% 50%,*/
+/*    transparent 0 31%,*/
+/*    #000 32% 86%,*/
+/*    transparent 87% 100%);*/
+/*  mask:*/
+/*    radial-gradient(120% 120% at 110% 50%,*/
+/*    transparent 0 31%,*/
+/*    #000 32% 86%,*/
+/*    transparent 87% 100%);*/
+/*  filter: drop-shadow(0 0 12px rgba(159,126,255,.18))*/
+/*  drop-shadow(0 0 22px rgba( 90,220,255,.12));*/
+/*  animation: swirl 52s linear infinite;*/
+/*  z-index:-1;*/
+/*}*/
+
+@media (max-width: 768px) {
+  .ai-bg::before {
+    width: 100%;
+  }
+  .ai-bg{
+    height: 750px;
+  }
+}
+/* --- Animations --- */
+@keyframes drift{
+  0%   { background-position: 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: -120px -80px, -80px -120px, -140px -60px, -60px -140px; }
+}
+@keyframes swirl{
+  0%   { transform: rotate(0deg) scale(1.05); }
+  100% { transform: rotate(360deg) scale(1.05); }
+}

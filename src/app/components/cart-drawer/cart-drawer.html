@@ -1,0 +1,61 @@
+<nz-drawer
+  [nzVisible]="cart.isDrawerOpen()"
+  nzPlacement="right"
+  [nzWidth]="'min(460px, 100vw)'"
+  nzTitle="Your Cart"
+  (nzOnClose)="cart.closeDrawer()">
+  <div *nzDrawerContent class="cart-drawer">
+
+    @if (cart.items().length === 0) {
+      <div class="cart-empty">
+        <span nz-icon nzType="shopping-cart" nzTheme="outline"></span>
+        <p>Your cart is empty.</p>
+        <button class="cart-continue-empty" (click)="continueShopping()">Continue Shopping</button>
+      </div>
+    } @else {
+      <div class="cart-items">
+        @for (item of cart.items(); track $index) {
+          <div class="cart-item">
+            <img class="cart-item-img" [src]="item.image" [alt]="item.name" />
+            <div class="cart-item-body">
+              <div class="cart-item-top">
+                <span class="cart-item-name">{{ item.name }}</span>
+                <button class="cart-item-remove" (click)="remove($index)" aria-label="Remove item">
+                  <nz-icon nzType="close"></nz-icon>
+                </button>
+              </div>
+              <span class="cart-item-variant">
+                {{ item.color }}@if (item.size) { · Size {{ item.size }}}
+              </span>
+              <div class="cart-item-bottom">
+                <div class="cart-qty">
+                  <button (click)="changeQty($index, -1, item.quantity)" aria-label="Decrease">
+                    <nz-icon nzType="minus"></nz-icon>
+                  </button>
+                  <span>{{ item.quantity }}</span>
+                  <button (click)="changeQty($index, 1, item.quantity)" aria-label="Increase">
+                    <nz-icon nzType="plus"></nz-icon>
+                  </button>
+                </div>
+                <span class="cart-item-price">{{ (item.price * item.quantity) | currency:'৳' }}</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-subtotal">
+          <span>Subtotal</span>
+          <span class="cart-subtotal-val">{{ cart.subtotal() | currency:'৳' }}</span>
+        </div>
+        <p class="cart-note">Shipping &amp; taxes calculated at checkout.</p>
+
+        <button class="cart-btn cart-checkout" (click)="goCheckout()">Checkout</button>
+        <button class="cart-btn cart-viewcart" (click)="goCart()">View Cart</button>
+        <button class="cart-continue" (click)="continueShopping()">Continue Shopping</button>
+      </div>
+    }
+
+  </div>
+</nz-drawer>

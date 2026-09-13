@@ -1,0 +1,724 @@
+/* Same breadcrumb treatment as the product detail page (.pd-breadcrumb in
+   product-details.scss) -- small and muted, current page in darker text. */
+.pl-breadcrumb {
+  padding-top: 20px;
+  padding-bottom: 12px;
+  font-size: 15px;
+  color: #999;
+}
+
+.pl-breadcrumb a {
+  color: #999;
+  text-decoration: none;
+}
+
+.pl-breadcrumb a:hover,
+.pl-breadcrumb a:visited,
+.pl-breadcrumb a:active {
+  text-decoration: none;
+}
+
+.pl-breadcrumb a:hover {
+  color: var(--ink, #141414);
+}
+
+.pl-breadcrumb .sep {
+  margin: 0 8px;
+  color: #ccc;
+}
+
+.pl-breadcrumb span:last-child {
+  color: #444;
+}
+
+.pl-title {
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--ink, #141414);
+  margin: 36px 0 28px;
+}
+
+.plp-header {
+  margin: 8px 0 16px;
+}
+
+.pl-title-inline {
+  margin: 0;
+  text-align: center;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---------------------------------------------------------------------
+ * Subcategory tiles -- shown when browsing a parent category (e.g. Women's
+ * Fashion): each child subcategory gets its own photo + caption below,
+ * same tile size/rail pattern as the landing page's Category rail. "All"
+ * resets back to the parent's combined listing, using the parent's own
+ * category image.
+ * ------------------------------------------------------------------- */
+.subcat-row-wrap {
+  margin: 4px 0 28px;
+}
+
+/* Arrows float on top of the row's edges (style reference: kalki/ethnicity
+   carousels, same treatment as the landing page's Category rail) instead of
+   sitting beside it as separate flex columns, so the row uses the full
+   container width. */
+.scroll-row-wrap {
+  position: relative;
+}
+
+.scroll-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+.subcat-tile {
+  /* grow to fill the row when there's only a few tiles (no dead space on
+     wide screens), but never shrink below the basis -- once there are
+     enough tiles to fill the row (or the viewport is narrow), they keep
+     their natural size and the row scrolls instead. N-per-view (5 down to
+     2) is set by flex-basis below and tapers at each breakpoint -- see the
+     "Responsive N-per-view" rules after .scroll-arrow -- so a tile is
+     always shown whole, never cut off, on any screen width. */
+  flex: 1 0 calc((100% - 4 * 16px) / 5);
+  max-width: 320px;
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--dur, 0.3s) var(--ease, ease);
+}
+
+.subcat-tile:hover,
+.subcat-tile:visited,
+.subcat-tile:active {
+  text-decoration: none;
+}
+
+.subcat-tile:hover {
+  transform: translateY(-4px);
+}
+
+.subcat-tile-img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 428 / 760;
+  border-radius: var(--radius-md, 12px);
+  background: var(--surface-2, #f5f5f5);
+  overflow: hidden;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color var(--dur-fast, 0.18s) var(--ease, ease);
+}
+
+.subcat-tile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow, 0.55s) var(--ease-out, ease);
+}
+
+.subcat-tile:hover .subcat-tile-img img {
+  transform: scale(1.06);
+}
+
+.subcat-tile.active .subcat-tile-img {
+  outline-color: var(--ink, #141414);
+}
+
+.subcat-tile-label {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft, #444);
+}
+
+.subcat-tile.active .subcat-tile-label {
+  color: var(--ink, #141414);
+  font-weight: 700;
+}
+
+/* Floats over the row's edge on top of the images -- arrow sits half-in/
+   half-out of the first & last tile instead of occupying its own column
+   beside the rail. */
+.scroll-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--line, #e6e6e6);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink, #141414);
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.scroll-arrow:hover {
+  border-color: var(--ink, #141414);
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.scroll-arrow:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.scroll-arrow-left { left: 8px; }
+.scroll-arrow-right { right: 8px; }
+
+/* ---------------------------------------------------------------------
+ * Responsive N-per-view -- tapers from 5 full tiles on wide desktops down
+ * to 2 on phones (never 1 -- kalki/ethnicity's mobile reference keeps 2 per
+ * row). Percentage-based flex-basis (not fixed px) so a tile is always
+ * shown whole, never cut off, regardless of the exact screen width.
+ * ------------------------------------------------------------------- */
+@media (max-width: 1399px) {
+  .subcat-tile {
+    flex-basis: calc((100% - 3 * 16px) / 4); /* 4 per view */
+  }
+}
+
+@media (max-width: 1099px) {
+  .subcat-tile {
+    flex-basis: calc((100% - 2 * 16px) / 3); /* 3 per view */
+  }
+}
+
+@media (max-width: 899px) {
+  .subcat-tile {
+    flex-basis: calc((100% - 1 * 16px) / 2); /* 2 per view */
+    max-width: none;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * Empty catalogue state -- shown for categories with no products yet
+ * (e.g. Jewellery, Home Decor) instead of a bare "No products found" line,
+ * so a pre-launch category reads as "more is coming" rather than a dead end.
+ * ------------------------------------------------------------------- */
+.plp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 64px 24px 72px;
+}
+
+.plp-empty-icon {
+  font-size: 30px;
+  color: var(--ink-faint, #8a8a8a);
+  margin-bottom: 6px;
+}
+
+.plp-empty-title {
+  font-family: var(--font-display, 'Montserrat', sans-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink, #141414);
+  margin: 0;
+}
+
+.plp-empty-desc {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-faint, #8a8a8a);
+  margin: 0;
+}
+
+.plp-empty-cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  background: var(--ink, #141414);
+  color: #fff;
+  border-radius: var(--radius-pill, 999px);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  padding: 11px 26px;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.plp-empty-cta:hover {
+  background: #000;
+  transform: translateY(-2px);
+}
+
+/* ---------------------------------------------------------------------
+ * Sidebar + main content layout.
+ * ------------------------------------------------------------------- */
+.plp-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 36px;
+  align-items: start;
+  margin-bottom: 56px;
+}
+
+.mobile-filters-toggle {
+  display: none;
+}
+
+.mobile-filters-close {
+  display: none;
+}
+
+.mobile-filters-backdrop {
+  display: none;
+}
+
+.plp-sidebar {
+  position: sticky;
+  top: 20px;
+  /* Own scrollbar instead of growing past the viewport and dragging the
+     whole page down when every filter section is expanded. */
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-family: var(--font-body, 'Montserrat', 'Inter', sans-serif);
+}
+
+.plp-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.plp-sidebar-header h3 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--ink, #141414);
+  margin: 0;
+}
+
+.clear-all-btn {
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-faint, #8a8a8a);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.clear-all-btn:hover {
+  color: var(--ink, #141414);
+}
+
+.filter-section {
+  border-top: 1px solid var(--line-soft, #f0f0f0);
+  padding: 22px 0;
+}
+
+.filter-section:first-of-type {
+  border-top: none;
+  padding-top: 18px;
+}
+
+.filter-section-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink, #141414);
+  cursor: pointer;
+  padding: 0;
+}
+
+.filter-section-head span {
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--ink-faint, #8a8a8a);
+}
+
+.filter-section-body {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--ink-soft, #444);
+  cursor: pointer;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--ink, #141414);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.checkbox-row.unavailable {
+  color: var(--ink-faint, #b0b0b0);
+  cursor: not-allowed;
+}
+
+.checkbox-row.unavailable input[type="checkbox"] {
+  cursor: not-allowed;
+}
+
+.colour-list {
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.colour-swatch {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--line, #e6e6e6);
+  flex: 0 0 auto;
+}
+
+.size-list {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.size-chip {
+  min-width: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--line, #e6e6e6);
+  border-radius: var(--radius-sm, 8px);
+  background: var(--surface, #fff);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft, #444);
+  cursor: pointer;
+}
+
+.size-chip:hover {
+  border-color: var(--ink, #141414);
+}
+
+.size-chip.selected {
+  background: var(--ink, #141414);
+  border-color: var(--ink, #141414);
+  color: #fff;
+}
+
+.size-chip.unavailable {
+  color: var(--ink-faint, #b0b0b0);
+  border-color: var(--line, #e6e6e6);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.size-chip.unavailable:hover {
+  border-color: var(--line, #e6e6e6);
+}
+
+.price-inputs {
+  display: flex;
+  gap: 10px;
+}
+
+.price-inputs label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink-faint, #8a8a8a);
+}
+
+.price-inputs input {
+  border: 1px solid var(--line, #e6e6e6);
+  border-radius: var(--radius-sm, 8px);
+  padding: 6px 8px;
+  font-size: 14px;
+  color: var(--ink, #141414);
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------------
+ * Main column -- toolbar (results + sort) then the grid.
+ * ------------------------------------------------------------------- */
+.plp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line, #e6e6e6);
+}
+
+.results-count {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--ink-faint, #8a8a8a);
+  text-transform: uppercase;
+}
+
+.plp-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink, #141414);
+}
+
+.sort-select {
+  border: 1px solid var(--line, #e6e6e6);
+  border-radius: var(--radius-sm, 8px);
+  padding: 7px 10px;
+  font-size: 14px;
+  color: var(--ink-soft, #444);
+  background: var(--surface, #fff);
+  cursor: pointer;
+}
+
+.plp-main {
+  /* Keeps the page tall enough that narrowing a filter down to a handful of
+     results doesn't collapse the layout and pull the footer up under the
+     user's current scroll position — the product grid should just get
+     shorter in place, not jump the page around. */
+  min-height: 60vh;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1300px) and (min-width: 901px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * Mobile -- sidebar becomes a slide-in drawer behind a "Filters" toggle.
+ * ------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .plp-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-filters-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    background: var(--ink, #141414);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-pill, 999px);
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+    width: fit-content;
+  }
+
+  .filter-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--surface, #ffffff);
+  }
+
+  .plp-sidebar {
+    /* Starts below the sticky site header (~75px) rather than under it --
+       a position:sticky ancestor can paint above position:fixed descendants
+       regardless of z-index, so covering it isn't reliable. Needs an opaque
+       background here (unlike the desktop column) since it's a fixed overlay
+       sitting on top of the page, not part of its normal flow. */
+    display: none;
+    position: fixed;
+    top: 75px;
+    left: 0;
+    bottom: 0;
+    width: min(320px, 85vw);
+    z-index: 2000;
+    overflow-y: auto;
+    background: var(--surface, #fff);
+    padding: 20px;
+    border-radius: 0;
+    border: none;
+    box-shadow: var(--shadow-lg, 0 18px 40px rgba(0, 0, 0, 0.14));
+  }
+
+  .plp-sidebar.open {
+    display: block;
+  }
+
+  .mobile-filters-close {
+    display: inline-flex;
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: var(--ink, #141414);
+    cursor: pointer;
+  }
+
+  .mobile-filters-backdrop {
+    display: block;
+    position: fixed;
+    top: 75px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1990;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+/* Borderless, full-bleed card -- just the photo + plain text below, no
+   boxed frame around each product. */
+.product {
+  border-radius: 0;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+}
+
+.product-img-wrap {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #f8f4f1;
+}
+
+.product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+.product-img-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.product:hover .product-img-hover {
+  opacity: 1;
+}
+
+.product:hover .product-img-wrap img {
+  transform: scale(1.06);
+}
+
+.stock-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #2f8f4e;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+}
+
+.stock-badge.out {
+  color: #c0392b;
+}
+
+.sale-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--primary, #1a1a1a);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+}
+
+.product-id {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.product-name {
+  font-weight: 700;
+  font-size: 17px;
+  margin-top: 4px;
+  display: block;
+}
+
+.product-price {
+  margin: 2px 0 0;
+  font-size: 17px;
+  color: var(--primary);
+}
+
+.product-original-price {
+  margin-left: 8px;
+  color: #aaa;
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: line-through;
+}

@@ -1,0 +1,22 @@
+<nz-layout class="page">
+  <div class="header">
+    <nti-header></nti-header>
+  </div>
+  <nz-content class="content">
+    <router-outlet></router-outlet>
+    <nti-footer></nti-footer>
+  </nz-content>
+
+  <!-- Global slide-out mini cart -->
+  <nti-cart-drawer></nti-cart-drawer>
+
+  <!-- Cookie consent -->
+  <nti-cookie-consent></nti-cookie-consent>
+
+  <!-- Global "jump to top" -- appears after scrolling, on every page. -->
+  @if (showBackToTop()) {
+    <button class="back-to-top" (click)="scrollToTop()" aria-label="Back to top">
+      <span nz-icon nzType="up" nzTheme="outline"></span>
+    </button>
+  }
+</nz-layout>

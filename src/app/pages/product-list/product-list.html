@@ -1,0 +1,243 @@
+<div class="container">
+  <div class="pl-breadcrumb">
+    <a routerLink="/">Home</a>
+    @if (parentSlug && activeSubSlug) {
+      <span class="sep">›</span>
+      <a [routerLink]="['/category', parentSlug]">{{ parentCategoryName }}</a>
+    }
+    <span class="sep">›</span>
+    <span>{{ title }}</span>
+  </div>
+
+  @if (category && category.status !== 'active') {
+    <h1 class="text-center py-4 pl-title">{{ title }}</h1>
+    <nti-coming-soon [categoryName]="category.name"></nti-coming-soon>
+  } @else if (loading) {
+    <h1 class="text-center py-4 pl-title">{{ title }}</h1>
+    <div class="d-flex justify-content-center py-5">Loading...</div>
+  } @else {
+    <div class="plp-header">
+      <h1 class="pl-title pl-title-inline">{{ title }}</h1>
+    </div>
+
+    @if (category?.children?.length) {
+      <div class="scroll-row-wrap subcat-row-wrap">
+        <button class="scroll-arrow scroll-arrow-left" (click)="scrollByAmount(subcatScroll, -1)" aria-label="Scroll left">
+          <nz-icon nzType="left"></nz-icon>
+        </button>
+        <div class="scroll-row subcat-scroll" #subcatScroll>
+          <a class="subcat-tile" [class.active]="!activeSubSlug" [routerLink]="['/category', parentSlug]">
+            <div class="subcat-tile-img">
+              <img [src]="category!.image" [alt]="category!.name">
+            </div>
+            <span class="subcat-tile-label">All</span>
+          </a>
+          @for (child of category!.children; track child.slug) {
+            <a class="subcat-tile" [class.active]="activeSubSlug === child.slug" [routerLink]="['/category', parentSlug, child.slug]">
+              <div class="subcat-tile-img">
+                <img [src]="child.image || category!.image" [alt]="child.name">
+              </div>
+              <span class="subcat-tile-label">{{ child.name }}</span>
+            </a>
+          }
+        </div>
+        <button class="scroll-arrow scroll-arrow-right" (click)="scrollByAmount(subcatScroll, 1)" aria-label="Scroll right">
+          <nz-icon nzType="right"></nz-icon>
+        </button>
+      </div>
+    }
+
+    @if (loadError) {
+      <div class="plp-empty">
+        <nz-icon nzType="exclamation-circle" class="plp-empty-icon"></nz-icon>
+        <h3 class="plp-empty-title">Couldn't load products</h3>
+        <p class="plp-empty-desc">Something went wrong fetching this page — check your connection and try again.</p>
+        <button class="plp-empty-cta" type="button" (click)="retry()">Try Again</button>
+      </div>
+    } @else if (products.length === 0 && !hasActiveFilters()) {
+      <!-- Genuinely empty category — no filters applied, nothing to adjust. -->
+      <div class="plp-empty">
+        <nz-icon nzType="gift" class="plp-empty-icon"></nz-icon>
+        <h3 class="plp-empty-title">New pieces are on the way</h3>
+        <p class="plp-empty-desc">We're still handcrafting this collection — check back soon, or explore what's already in store.</p>
+        <a class="plp-empty-cta" routerLink="/search">Browse All Products</a>
+      </div>
+    } @else {
+      <!-- Filters may have excluded everything (products.length === 0 but
+           hasActiveFilters() is true) — the sidebar still renders below so
+           they can adjust/clear without leaving the page; the inner
+           filteredProducts.length check further down shows the right
+           "no matches" message for that case. -->
+    <div class="plp-layout">
+      <button class="mobile-filters-toggle" (click)="toggleMobileFilters()">
+        <nz-icon nzType="filter"></nz-icon> Filters
+        @if (hasActiveFilters()) { <span class="filter-dot"></span> }
+      </button>
+
+      <aside class="plp-sidebar" [class.open]="mobileFiltersOpen">
+        <div class="plp-sidebar-header">
+          <h3>Filters</h3>
+          @if (hasActiveFilters()) {
+            <button class="clear-all-btn" (click)="clearAllFilters()">Clear all</button>
+          }
+          <button class="mobile-filters-close" (click)="toggleMobileFilters()" aria-label="Close filters">
+            <nz-icon nzType="close"></nz-icon>
+          </button>
+        </div>
+
+        @if (category?.children?.length) {
+          <div class="filter-section">
+            <button class="filter-section-head" (click)="toggleSection('category')">
+              Product Category <span>{{ isSectionOpen('category') ? '−' : '+' }}</span>
+            </button>
+            @if (isSectionOpen('category')) {
+              <div class="filter-section-body">
+                @for (child of category!.children; track child.slug) {
+                  <label class="checkbox-row" [class.unavailable]="!isSubcategoryAvailable(child.slug)">
+                    <input type="checkbox" [checked]="isSubcategorySelected(child.slug)"
+                           [disabled]="!isSubcategoryAvailable(child.slug) && !isSubcategorySelected(child.slug)"
+                           (change)="toggleSubcategory(child.slug)">
+                    {{ child.name }}
+                  </label>
+                }
+              </div>
+            }
+          </div>
+        }
+
+        <div class="filter-section">
+          <button class="filter-section-head" (click)="toggleSection('price')">
+            Price <span>{{ isSectionOpen('price') ? '−' : '+' }}</span>
+          </button>
+          @if (isSectionOpen('price')) {
+            <div class="filter-section-body">
+              <div class="price-inputs">
+                <label>Min<input type="number" min="0" [(ngModel)]="minPrice" placeholder="৳0" (change)="applyPriceFilter()"></label>
+                <label>Max<input type="number" min="0" [(ngModel)]="maxPrice" placeholder="Any" (change)="applyPriceFilter()"></label>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="filter-section">
+          <button class="filter-section-head" (click)="toggleSection('colour')">
+            Colour <span>{{ isSectionOpen('colour') ? '−' : '+' }}</span>
+          </button>
+          @if (isSectionOpen('colour')) {
+            <div class="filter-section-body colour-list">
+              @for (c of availableColors; track c.name) {
+                <label class="checkbox-row" [class.unavailable]="!c.available && !isColorSelected(c.name)">
+                  <input type="checkbox" [checked]="isColorSelected(c.name)"
+                         [disabled]="!c.available && !isColorSelected(c.name)"
+                         (change)="toggleColor(c.name)">
+                  <span class="colour-swatch" [style.background]="c.hex"></span>
+                  {{ c.name }}
+                </label>
+              }
+            </div>
+          }
+        </div>
+
+        @if (availableSizes.length) {
+          <div class="filter-section">
+            <button class="filter-section-head" (click)="toggleSection('size')">
+              Size <span>{{ isSectionOpen('size') ? '−' : '+' }}</span>
+            </button>
+            @if (isSectionOpen('size')) {
+              <div class="filter-section-body size-list">
+                @for (size of availableSizes; track size.value) {
+                  <button class="size-chip" [class.selected]="isSizeSelected(size.value)"
+                          [class.unavailable]="!size.available && !isSizeSelected(size.value)"
+                          [disabled]="!size.available && !isSizeSelected(size.value)"
+                          (click)="toggleSize(size.value)">{{ size.value }}</button>
+                }
+              </div>
+            }
+          </div>
+        }
+
+        <div class="filter-section">
+          <button class="filter-section-head" (click)="toggleSection('discount')">
+            Discount % <span>{{ isSectionOpen('discount') ? '−' : '+' }}</span>
+          </button>
+          @if (isSectionOpen('discount')) {
+            <div class="filter-section-body">
+              @for (d of [10, 20, 30]; track d) {
+                <label class="checkbox-row">
+                  <input type="checkbox" [checked]="minDiscount === d" (change)="setMinDiscount(d)">
+                  {{ d }}% and above
+                </label>
+              }
+            </div>
+          }
+        </div>
+      </aside>
+
+      @if (mobileFiltersOpen) {
+        <div class="mobile-filters-backdrop" (click)="toggleMobileFilters()"></div>
+      }
+
+      <div class="plp-main">
+        <div class="plp-toolbar">
+          <span class="results-count">{{ filteredProducts.length }} RESULT{{ filteredProducts.length === 1 ? '' : 'S' }}</span>
+          <div class="plp-toolbar-right">
+            <span class="sort-label">Sort By:</span>
+            <select class="sort-select" [(ngModel)]="sortOption" (ngModelChange)="applySort()">
+              <option value="newest">Newest</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        @if (filteredProducts.length === 0) {
+          <div class="d-flex flex-column align-items-center py-5" style="color: gray; gap: 12px;">
+            <span>No products match these filters.</span>
+            @if (hasActiveFilters()) {
+              <button type="button" class="clear-all-btn" (click)="clearAllFilters()">Clear all filters</button>
+            }
+          </div>
+        } @else {
+          <div class="products-grid">
+            @for (product of filteredProducts; track product.id) {
+              <div class="product" [routerLink]="['/item', product.id]">
+                <div class="product-img-wrap">
+                  <img class="product-img-primary" [src]="tileImage(product)"/>
+                  @if (tileImage(product, 1)) {
+                    <img class="product-img-hover" [src]="tileImage(product, 1)"/>
+                  }
+                  <span class="stock-badge" [class.out]="!isInStock(product)">
+                    {{ isInStock(product) ? 'In Stock' : 'Out of Stock' }}
+                  </span>
+                  @if (isOnSale(product)) {
+                    <span class="sale-badge">-{{ discountPercent(product) }}%</span>
+                  }
+                </div>
+                <div class="d-flex justify-content-between align-items-center pt-3">
+                  <span class="product-id">{{ product.id }}</span>
+                  @if (product.rating > 0) {
+                    <span>
+                      <nz-icon nzType="star" style="color: #141414"></nz-icon>
+                      <b class="ps-2">{{ product.rating }}</b>
+                    </span>
+                  } @else {
+                    <span class="text-muted small">New</span>
+                  }
+                </div>
+                <span class="product-name">{{ product.name }}</span>
+                <h4 class="product-price">
+                  <b>{{ product.price | currency:'৳' }}</b>
+                  @if (isOnSale(product)) {
+                    <span class="product-original-price">{{ product.originalPrice | currency:'৳' }}</span>
+                  }
+                </h4>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+    }
+  }
+</div>

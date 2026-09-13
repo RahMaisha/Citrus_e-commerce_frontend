@@ -1,0 +1,137 @@
+<footer>
+  <!-- Link columns + newsletter (layout ref: The Indian Ethnic Co.),
+       kept on our dark boutique theme. On mobile each column becomes a
+       collapsible drawer (see footer.less @media max-width:560px) --
+       toggleFooterSection/isFooterSectionOpen drive the [class.open]
+       binding; the click handler is harmless on desktop since the CSS
+       that hides content only kicks in at that breakpoint. -->
+  <div class="footer-nav">
+    <div class="footer-nav-panel">
+      <div class="footer-col" [class.open]="isFooterSectionOpen('who-we-are')">
+        <button class="footer-col-title" type="button" (click)="toggleFooterSection('who-we-are')"
+                [attr.aria-expanded]="isFooterSectionOpen('who-we-are')">
+          Who We Are
+          <span nz-icon nzType="down" class="footer-col-chevron"></span>
+        </button>
+        <div class="footer-col-links">
+          <a routerLink="/about-us">About Us</a>
+          <a routerLink="/our-people">Our People</a>
+          <a routerLink="/artisans">Artisans</a>
+          <a routerLink="/careers">Careers</a>
+          <a routerLink="/news-events">News &amp; Events</a>
+        </div>
+      </div>
+
+      <div class="footer-col" [class.open]="isFooterSectionOpen('customer-service')">
+        <button class="footer-col-title" type="button" (click)="toggleFooterSection('customer-service')"
+                [attr.aria-expanded]="isFooterSectionOpen('customer-service')">
+          Customer Service
+          <span nz-icon nzType="down" class="footer-col-chevron"></span>
+        </button>
+        <div class="footer-col-links">
+          <a routerLink="/contact-us">Contact Us</a>
+          <a routerLink="/how-to-order">How to Order</a>
+          <a routerLink="/shipping-delivery">Shipping &amp; Delivery</a>
+          <a routerLink="/track-order">Track Your Order</a>
+          <a routerLink="/return-exchange-refund-policy">Return &amp; Exchange</a>
+          <a routerLink="/rewards">Rewards</a>
+          <a routerLink="/faqs">FAQs</a>
+        </div>
+      </div>
+
+      <div class="footer-col" [class.open]="isFooterSectionOpen('legal')">
+        <button class="footer-col-title" type="button" (click)="toggleFooterSection('legal')"
+                [attr.aria-expanded]="isFooterSectionOpen('legal')">
+          Legal
+          <span nz-icon nzType="down" class="footer-col-chevron"></span>
+        </button>
+        <div class="footer-col-links">
+          <a routerLink="/terms-conditions">Terms &amp; Conditions</a>
+          <a routerLink="/privacy-policy">Privacy Policy</a>
+          <a routerLink="/cookie-policy">Cookie Policy</a>
+          <a routerLink="/vat-information">VAT Information</a>
+          <a routerLink="/trading-license">Trading License</a>
+          <a routerLink="/sitemap">Sitemap</a>
+        </div>
+      </div>
+
+      <div class="footer-col" [class.open]="isFooterSectionOpen('shop')">
+        <button class="footer-col-title" type="button" (click)="toggleFooterSection('shop')"
+                [attr.aria-expanded]="isFooterSectionOpen('shop')">
+          Shop
+          <span nz-icon nzType="down" class="footer-col-chevron"></span>
+        </button>
+        <div class="footer-col-links">
+          @for (cat of categoryService.categoryTree(); track cat.id) {
+            <a [routerLink]="['/category', cat.slug]">
+              {{ cat.name }}
+              @if (cat.status !== 'active') { <small>(Soon)</small> }
+            </a>
+          }
+          <!-- Sale/New Arrivals come from the header menu tree above, so no
+               hard-coded Sale link here — it would render twice. -->
+          <a routerLink="/wishlist">Favourites</a>
+          <a routerLink="/account">My Account</a>
+        </div>
+      </div>
+
+      <div class="footer-col footer-col-news" [class.open]="isFooterSectionOpen('newsletter')">
+        <button class="footer-col-title" type="button" (click)="toggleFooterSection('newsletter')"
+                [attr.aria-expanded]="isFooterSectionOpen('newsletter')">
+          Newsletter
+          <span nz-icon nzType="down" class="footer-col-chevron"></span>
+        </button>
+        <div class="footer-col-links">
+          <p class="footer-news-sub">Sign up to receive exclusive offers and first access to new arrivals.</p>
+          @if (subscribed()) {
+            <div class="footer-news-done">
+              <span nz-icon nzType="check-circle" nzTheme="fill"></span>
+              Thanks for joining — check your inbox.
+            </div>
+          } @else {
+            <form class="footer-news-form" (ngSubmit)="subscribe()">
+              <input class="footer-news-input" type="email" name="email" [(ngModel)]="email"
+                     placeholder="E-mail" aria-label="Email address" required>
+              <button class="footer-news-btn" type="submit">Subscribe</button>
+            </form>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom row: brand wordmark + contact (left), social icons (right). -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-brand">
+      <a class="footer-logo-link" routerLink="/">
+        <img class="footer-logo-img" src="footer-logo.webp" alt="Citrus Boutiques &amp; Handicrafts">
+      </a>
+      <div class="footer-brand-contact">
+        <a href="mailto:info@citrus.com">info&#64;citrus.com</a>
+        <span>Lily Pond Center, Dhaka, Bangladesh</span>
+      </div>
+      <span class="footer-copyright">&copy; {{ currentYear }} Citrus Boutiques. All rights reserved.</span>
+    </div>
+
+    <div class="footer-social">
+      <a href="https://www.facebook.com/Citrusbd" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">
+        <span nz-icon nzType="facebook" nzTheme="fill"></span>
+      </a>
+      <a href="https://www.instagram.com/citrusboutiqueshandicrafts/" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram">
+        <span nz-icon nzType="instagram" nzTheme="outline"></span>
+      </a>
+      <a href="https://x.com/Citrusbd" target="_blank" rel="noopener" class="social-icon" aria-label="X">
+        <span nz-icon nzType="x" nzTheme="outline"></span>
+      </a>
+      <a href="https://www.youtube.com/@CitrusBoutiquesHandicrafts" target="_blank" rel="noopener" class="social-icon" aria-label="YouTube">
+        <span nz-icon nzType="youtube" nzTheme="fill"></span>
+      </a>
+      <a href="https://www.linkedin.com/company/citrus-boutiques-handicrafts/" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
+        <span nz-icon nzType="linkedin" nzTheme="fill"></span>
+      </a>
+      <a href="https://www.tiktok.com/@citrus" target="_blank" rel="noopener" class="social-icon" aria-label="TikTok">
+        <span nz-icon nzType="tik-tok" nzTheme="outline"></span>
+      </a>
+    </div>
+  </div>
+</footer>

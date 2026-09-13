@@ -1,0 +1,363 @@
+@font-face {
+  font-family: 'Votrag-SemiBold';
+  src: url('/fonts/Votrag-SemiBold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Roboto-Regular';
+  src: url('/fonts/Roboto-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+html, body {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Premium baseline: crisper text rendering + a consistent, accessible focus
+   ring across every interactive element (keyboard users only, so it never
+   fights the mouse-driven hover states). */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a, button, [role="button"], input, .pointer {
+  &:focus-visible {
+    outline: 2px solid var(--primary, #1a1a1a);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Scroll-reveal — progressive enhancement. Elements are fully visible by
+   default; only once landing.ts marks <body class="js-reveal"> do the tagged
+   elements start hidden and animate in as they enter the viewport. If JS
+   never runs, nothing is ever hidden. */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease-out, ease), transform 0.6s var(--ease-out, ease);
+  will-change: opacity, transform;
+}
+
+.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Subtle route-change fade — the routed component is the element right after
+   <router-outlet>, and Angular recreates it on every navigation, so this
+   animation replays on each page change for a premium transition. */
+router-outlet + * {
+  display: block;
+  animation: routeFade 0.45s var(--ease-out, ease) both;
+}
+
+/* Opacity-only — deliberately no transform. A transform on this element
+   (the routed component host) would make it the containing block for any
+   position:fixed descendant (pop-up overlay, sticky buy bar), pinning them
+   to the page instead of the viewport. */
+@keyframes routeFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js-reveal [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  router-outlet + * {
+    animation: none !important;
+  }
+}
+
+/* Neutral scrollbar matching the black & white theme. */
+html {
+  scrollbar-color: var(--primary, #1a1a1a) #ececec;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ececec;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--primary, #1a1a1a);
+  border-radius: 20px;
+  border: 3px solid #ececec;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #000000;
+}
+h1{
+  font-size: 30px;
+}
+h2{
+  font-size: 27px;
+}
+h3{
+  font-size: 24px;
+}
+h4{
+  font-size: 22px;
+}
+p, li{
+  font-size: 20px;
+}
+
+@media (min-width: 768px) {
+  /* Flex only from md breakpoint and up */
+  .d-md-flex {
+    display: flex !important;
+  }
+
+  /* Hide from md and up */
+  .d-md-none {
+    display: none !important;
+  }
+}
+.font-blocky {
+  font-family: 'Votrag-SemiBold', sans-serif;
+  line-height: .8;
+  letter-spacing: .1rem
+}
+
+/* High-contrast display serif for premium editorial headings. */
+.font-display {
+  font-family: var(--font-display, 'Playfair Display', serif);
+}
+
+.input-box{
+  padding: .5rem;
+  width: 100%;
+  color: black!important;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+.page {
+  min-height: 100vh;
+  background: #fbfbfb;
+}
+.small{
+  font-size: 16px;
+}
+.container {
+  margin: 0 auto;
+  padding: 6px 5%;
+}
+.pointer{
+  cursor: pointer !important;
+}
+@media (max-width: 768px) {
+  .container {
+    margin: 0 auto;
+    padding: 6px 5px;
+  }
+}
+/* Simple sticky header/bar */
+.sticky-top {
+  position: sticky;
+  top: 0;
+  z-index: 1020; /* above content/cards */
+  background: inherit; /* or set a color to avoid transparency */
+}
+
+/* Optional: add a subtle shadow when stuck */
+.sticky-top.is-sticky,
+.sticky-top.stuck {
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.bg-white{
+  background-color: white !important;;
+}
+.sm-flex-column {
+  flex-direction: row; /* Default: row on larger screens */
+}
+
+@media (max-width: 576px) {
+  .sm-flex-column {
+    flex-direction: column !important; /* Switch to column on small screens */
+  }
+}
+.d-md-block {
+  display: none; /* Hidden by default on small screens */
+}
+
+@media (min-width: 768px) {
+  .d-md-block {
+    display: block !important; /* Show as block on medium+ screens */
+  }
+}
+
+
+.fc-timegrid-event-harness {
+  --fc-anim-duration: 180ms;
+  --fc-anim-ease: cubic-bezier(.2,.7,.2,1);
+
+  position: relative; /* create a stacking context for z-index bump */
+  overflow: hidden;
+
+  .fc-event {
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+    transition: transform var(--fc-anim-duration) var(--fc-anim-ease),
+                box-shadow var(--fc-anim-duration) var(--fc-anim-ease);
+
+    .fc-custom-event {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 2px;
+
+      /* Title: visible by default, fades out on hover/focus */
+      .fc-title {
+        padding: 0 4px;
+        border-radius: 2px;
+        background-color: rgba(0, 0, 0, 0.18);
+        line-height: 1.2;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        transition: opacity var(--fc-anim-duration) var(--fc-anim-ease);
+      }
+
+      /* Description: collapsed by default, expands on hover/focus */
+      .fc-description {
+        flex: 1 1 100%;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-style: italic;
+        transition:
+          max-height var(--fc-anim-duration) var(--fc-anim-ease),
+          opacity var(--fc-anim-duration) var(--fc-anim-ease);
+      }
+    }
+  }
+
+  &:hover,
+  &:focus-within {
+    z-index: 2 !important; /* ensure it floats above neighbors */
+    overflow: visible;
+
+    .fc-event {
+      overflow: visible;
+      transform: translateZ(0);
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+
+      .fc-custom-event {
+        .fc-title {
+          opacity: 1;
+          color: rgba(0, 0, 0, 0);
+          background-color: rgba(0, 0, 0, 0.19);
+        }
+
+        .fc-description {
+          max-height: 160px; /* large enough to fit multi-line content */
+          opacity: 1;
+          white-space: normal;
+          overflow: visible;
+          text-overflow: initial;
+        }
+      }
+    }
+  }
+
+  /* Respect users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .fc-event,
+    .fc-custom-event .fc-title,
+    .fc-custom-event .fc-description {
+      transition: none !important;
+    }
+  }
+}
+
+.flex-md-row {
+  flex-direction: column; /* Default: stack vertically on small screens */
+}
+
+@media (min-width: 768px) {
+  .flex-md-row {
+    flex-direction: row !important; /* Switch to row on medium+ screens */
+  }
+}
+.orange-accent{
+  color: #1a1a1a !important;
+  border-color: #1a1a1a !important;
+}
+
+/* Black & white star ratings — override ng-zorro nz-rate's default gold
+   everywhere (reviews, product page). Filled stars go near-black; empty
+   stars keep antd's light grey. Global so it reaches the antd markup. */
+.ant-rate-star-full,
+.ant-rate-star-half {
+  color: #141414 !important;
+}
+
+/* Premium nav dropdown (Women's Fashion etc.). The horizontal submenu popup
+   renders in a body-level cdk overlay, so it must be styled globally, not in
+   the header component. Soft card, comfortable rows, slide-on-hover. */
+.ant-menu-submenu-popup .ant-menu-sub {
+  padding: 10px !important;
+  min-width: 230px;
+  background: #ffffff !important;
+  border: 1px solid var(--line, #e6e6e6) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.16) !important;
+}
+
+.ant-menu-submenu-popup .ant-menu-item {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: #1a1a1a !important;
+  height: auto !important;
+  line-height: 1.4 !important;
+  margin: 2px 0 !important;
+  padding: 11px 18px !important;
+  border-radius: 9px !important;
+  transition: background 0.18s ease, color 0.18s ease, padding-left 0.2s ease !important;
+}
+
+.ant-menu-submenu-popup .ant-menu-item::after {
+  display: none !important;
+}
+
+.ant-menu-submenu-popup .ant-menu-item:hover,
+.ant-menu-submenu-popup .ant-menu-item-selected {
+  background: #f4f4f4 !important;
+  color: #000000 !important;
+  padding-left: 24px !important;
+}
+
+.ant-menu-submenu-popup .ant-menu-item-selected {
+  font-weight: 600 !important;
+}
+.nav {
+  background: transparent;
+  border: 0 !important;
+  li { color: var(--muted); }
+}

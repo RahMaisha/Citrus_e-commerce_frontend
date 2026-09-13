@@ -1,0 +1,34 @@
+<div class="container hub-page">
+
+  <div class="hub-motif hub-motif-top" [style.background-image]="motifUrlTop" aria-hidden="true"></div>
+  <div class="hub-motif hub-motif-bottom" [style.background-image]="motifUrl" aria-hidden="true"></div>
+
+  <div class="hub-breadcrumb">
+    <a routerLink="/">Home</a>
+    <span class="sep">&rsaquo;</span>
+    <span>{{ title }}</span>
+  </div>
+
+  <div class="hub-layout">
+
+    <aside class="hub-sidebar">
+      @for (group of nav; track group.heading) {
+        <div class="hub-group">
+          <span class="hub-group-title">{{ group.heading }}</span>
+          @for (link of group.links; track link.path) {
+            <a [routerLink]="link.path" routerLinkActive="active" class="hub-link">
+              <span>{{ link.label }}</span>
+              <nz-icon nzType="right" nzTheme="outline"></nz-icon>
+            </a>
+          }
+        </div>
+      }
+    </aside>
+
+    <main class="hub-content">
+      <h1 class="hub-title">{{ title }}</h1>
+      <ng-content></ng-content>
+    </main>
+
+  </div>
+</div>

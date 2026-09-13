@@ -1,0 +1,347 @@
+<div class="account-page">
+  @if (!auth.isSignedIn()) {
+    <div class="account-card">
+
+      <h1 class="account-title">My Account</h1>
+      <p class="account-sub">Sign in to track orders, save addresses and manage your favourites.</p>
+
+      @if (mode() === 'signin' || mode() === 'register') {
+        <div class="account-tabs" role="tablist">
+          <button class="account-tab" [class.active]="mode() === 'signin'" (click)="setMode('signin')">Sign In</button>
+          <button class="account-tab" [class.active]="mode() === 'register'" (click)="setMode('register')">Create Account</button>
+        </div>
+      }
+
+      @if (errorMessage()) {
+        <div class="account-notice account-notice-error">
+          <span nz-icon nzType="exclamation-circle" nzTheme="fill"></span>
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+      @if (infoMessage()) {
+        <div class="account-notice">
+          <span nz-icon nzType="check-circle" nzTheme="fill"></span>
+          <span>{{ infoMessage() }}</span>
+        </div>
+      }
+
+      <!-- SIGN IN -->
+      @if (mode() === 'signin') {
+        <form #signInForm="ngForm" (ngSubmit)="submitSignIn(signInForm.valid ?? false)" novalidate>
+          <label class="field">
+            <span class="field-label">Email</span>
+            <input class="field-input" type="email" name="email" [(ngModel)]="signIn.email"
+                   required email placeholder="you@example.com" autocomplete="email">
+          </label>
+          <label class="field">
+            <span class="field-label">Password</span>
+            <input class="field-input" type="password" name="password" [(ngModel)]="signIn.password"
+                   required minlength="6" placeholder="••••••••" autocomplete="current-password">
+          </label>
+
+          <div class="field-row">
+            <label class="remember">
+              <input type="checkbox" name="remember"> Remember me
+            </label>
+            <button type="button" class="link-inline" (click)="setMode('forgot')">Forgot password?</button>
+          </div>
+
+          <button class="account-submit" type="submit" [disabled]="!signInForm.valid || submitting()">
+            {{ submitting() ? 'Signing In…' : 'Sign In' }}
+          </button>
+        </form>
+      }
+
+      <!-- REGISTER -->
+      @if (mode() === 'register') {
+        <form #registerForm="ngForm" (ngSubmit)="submitRegister(registerForm.valid ?? false)" novalidate>
+          <label class="field">
+            <span class="field-label">Full Name</span>
+            <input class="field-input" type="text" name="name" [(ngModel)]="register.name"
+                   required placeholder="Your name" autocomplete="name">
+          </label>
+          <label class="field">
+            <span class="field-label">Phone</span>
+            <input class="field-input" type="tel" name="phone" [(ngModel)]="register.phone"
+                   required placeholder="01XXXXXXXXX" autocomplete="tel">
+          </label>
+          <label class="field">
+            <span class="field-label">Email <span class="field-optional">(optional)</span></span>
+            <input class="field-input" type="email" name="email" [(ngModel)]="register.email"
+                   email placeholder="you@example.com" autocomplete="email">
+          </label>
+          <label class="field">
+            <span class="field-label">Password</span>
+            <input class="field-input" type="password" name="password" [(ngModel)]="register.password"
+                   required minlength="8" placeholder="At least 8 characters" autocomplete="new-password">
+          </label>
+          <label class="field">
+            <span class="field-label">Confirm Password</span>
+            <input class="field-input" type="password" name="confirm" [(ngModel)]="register.confirm"
+                   required placeholder="Re-enter password" autocomplete="new-password">
+            @if (register.confirm && register.password !== register.confirm) {
+              <span class="field-error">Passwords don't match.</span>
+            }
+          </label>
+
+          <button class="account-submit" type="submit"
+                  [disabled]="!registerForm.valid || register.password !== register.confirm || submitting()">
+            {{ submitting() ? 'Creating Account…' : 'Create Account' }}
+          </button>
+        </form>
+      }
+
+      <!-- FORGOT PASSWORD — step 1: request a code -->
+      @if (mode() === 'forgot') {
+        <p class="account-sub" style="margin-top: 0;">
+          Enter the email on your account and we'll send you a code to reset your password.
+        </p>
+        <form #forgotForm="ngForm" (ngSubmit)="submitForgot(forgotForm.valid ?? false)" novalidate>
+          <label class="field">
+            <span class="field-label">Email</span>
+            <input class="field-input" type="email" name="email" [(ngModel)]="forgot.email"
+                   required email placeholder="you@example.com" autocomplete="email">
+          </label>
+
+          <button class="account-submit" type="submit" [disabled]="!forgotForm.valid || submitting()">
+            {{ submitting() ? 'Sending Code…' : 'Send Reset Code' }}
+          </button>
+        </form>
+      }
+
+      <!-- FORGOT PASSWORD — step 2: spend the emailed code on a new password -->
+      @if (mode() === 'reset') {
+        <form #resetForm="ngForm" (ngSubmit)="submitReset(resetForm.valid ?? false)" novalidate>
+          <label class="field">
+            <span class="field-label">Reset Code</span>
+            <input class="field-input" type="text" name="code" [(ngModel)]="reset.code" inputmode="numeric"
+                   required minlength="6" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code">
+          </label>
+          <label class="field">
+            <span class="field-label">New Password</span>
+            <input class="field-input" type="password" name="password" [(ngModel)]="reset.password"
+                   required minlength="8" placeholder="At least 8 characters" autocomplete="new-password">
+          </label>
+          <label class="field">
+            <span class="field-label">Confirm New Password</span>
+            <input class="field-input" type="password" name="confirm" [(ngModel)]="reset.confirm"
+                   required placeholder="Re-enter new password" autocomplete="new-password">
+            @if (reset.confirm && reset.password !== reset.confirm) {
+              <span class="field-error">Passwords don't match.</span>
+            }
+          </label>
+
+          <button class="account-submit" type="submit"
+                  [disabled]="!resetForm.valid || reset.password !== reset.confirm || submitting()">
+            {{ submitting() ? 'Updating Password…' : 'Update Password' }}
+          </button>
+        </form>
+        <p class="account-alt">
+          Didn't get a code? <button class="link-inline" (click)="setMode('forgot')">Try again</button>
+        </p>
+      }
+
+      <p class="account-alt">
+        @if (mode() === 'signin') {
+          New to Citrus? <button class="link-inline" (click)="setMode('register')">Create an account</button>
+        } @else if (mode() === 'register') {
+          Already have an account? <button class="link-inline" (click)="setMode('signin')">Sign in</button>
+        } @else {
+          <button class="link-inline" (click)="setMode('signin')">← Back to Sign In</button>
+        }
+      </p>
+
+    </div>
+  } @else {
+    <!-- DASHBOARD (signed in) -->
+    <div class="dash-card">
+      <div class="dash-header">
+        <div>
+          <h1 class="account-title dash-title">Hello, {{ auth.user()?.name }}</h1>
+          <p class="account-sub dash-sub">{{ auth.user()?.email || auth.user()?.phone }}</p>
+        </div>
+        <div class="dash-header-actions">
+          <a routerLink="/wishlist" class="link-muted">Favourites</a>
+          <button class="link-inline" (click)="signOut()">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="dash-tabs" role="tablist">
+        <button class="dash-tab" [class.active]="dashboardTab() === 'orders'" (click)="dashboardTab.set('orders')">Order History</button>
+        <button class="dash-tab" [class.active]="dashboardTab() === 'addresses'" (click)="dashboardTab.set('addresses')">Addresses</button>
+      </div>
+
+      <!-- ORDERS -->
+      @if (dashboardTab() === 'orders') {
+        @if (ordersLoading()) {
+          <p class="dash-empty">Loading your orders…</p>
+        } @else if (ordersError()) {
+          <div class="account-notice account-notice-error">
+            <span nz-icon nzType="exclamation-circle" nzTheme="fill"></span>
+            <span>{{ ordersError() }}</span>
+          </div>
+          <button class="link-inline" (click)="loadOrders()">Try again</button>
+        } @else if (ordersList().length === 0) {
+          <p class="dash-empty">No orders yet — once you place one, it'll show up here.</p>
+        } @else {
+          <div class="order-list">
+            @for (order of ordersList(); track order.order_number) {
+              <div class="order-row">
+                <button class="order-summary" (click)="toggleOrder(order.order_number)">
+                  <div class="order-summary-main">
+                    <span class="order-number">#{{ order.order_number }}</span>
+                    <span class="order-date">{{ order.placed_at | date:'d MMM y' }}</span>
+                  </div>
+                  <span class="order-status" [attr.data-status]="order.status">{{ order.status }}</span>
+                  <span class="order-total">{{ order.grand_total | currency:'৳' }}</span>
+                  <nz-icon nzType="down" class="order-chevron" [class.open]="expandedOrder() === order.order_number"></nz-icon>
+                </button>
+
+                @if (expandedOrder() === order.order_number) {
+                  <div class="order-detail">
+                    @for (item of order.items; track item.sku) {
+                      <div class="order-item">
+                        <div class="order-item-name">
+                          {{ item.product_name }}
+                          <span class="order-item-attrs">
+                            {{ [item.colour, item.size, item.material, item.pattern].join(' / ') }}
+                          </span>
+                        </div>
+                        <span class="order-item-qty">×{{ item.quantity }}</span>
+                        <span class="order-item-total">{{ item.line_total | currency:'৳' }}</span>
+                      </div>
+                    }
+                    <!-- Full breakdown so nothing in the total is unexplained
+                         after the fact — same line-up as checkout/confirmation. -->
+                    <div class="order-item">
+                      <div class="order-item-name">Subtotal</div>
+                      <span class="order-item-total">{{ order.subtotal | currency:'৳' }}</span>
+                    </div>
+                    @if (order.discount_total > 0) {
+                      <div class="order-item">
+                        <div class="order-item-name">Discount</div>
+                        <span class="order-item-total">−{{ order.discount_total | currency:'৳' }}</span>
+                      </div>
+                    }
+                    <div class="order-item">
+                      <div class="order-item-name">Shipping</div>
+                      <span class="order-item-total">{{ order.shipping_total === 0 ? 'FREE' : (order.shipping_total | currency:'৳') }}</span>
+                    </div>
+                    @if (order.vat_total > 0) {
+                      <div class="order-item">
+                        <div class="order-item-name">VAT</div>
+                        <span class="order-item-total">{{ order.vat_total | currency:'৳' }}</span>
+                      </div>
+                    }
+                    @if (order.tax_total > 0) {
+                      <div class="order-item">
+                        <div class="order-item-name">Tax</div>
+                        <span class="order-item-total">{{ order.tax_total | currency:'৳' }}</span>
+                      </div>
+                    }
+                    @if (order.gateway_fee_charged_to_customer && order.gateway_fee > 0) {
+                      <div class="order-item">
+                        <div class="order-item-name">Payment fee</div>
+                        <span class="order-item-total">{{ order.gateway_fee | currency:'৳' }}</span>
+                      </div>
+                    }
+                    <div class="order-item">
+                      <div class="order-item-name"><strong>Total</strong></div>
+                      <span class="order-item-total"><strong>{{ order.grand_total | currency:'৳' }}</strong></span>
+                    </div>
+                    <div class="order-delivery">
+                      <strong>Delivery:</strong> {{ order.delivery.name }} · {{ order.delivery.phone }} · {{ order.delivery.address }}, {{ order.delivery.city }}
+                    </div>
+                    @if (order.courier || order.tracking_number) {
+                      <div class="order-delivery">
+                        <strong>Courier:</strong> {{ order.courier || '—' }}@if (order.tracking_number) { · Tracking: {{ order.tracking_number }} }
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+      }
+
+      <!-- ADDRESSES -->
+      @if (dashboardTab() === 'addresses') {
+        <div class="address-toolbar">
+          <button class="btn-inline-primary" (click)="openAddAddress()">+ Add Address</button>
+        </div>
+
+        @if (addressDeleteError()) {
+          <div class="account-notice account-notice-error">
+            <span nz-icon nzType="exclamation-circle" nzTheme="fill"></span>
+            <span>{{ addressDeleteError() }}</span>
+          </div>
+        }
+
+        @if (addressesLoading()) {
+          <p class="dash-empty">Loading your addresses…</p>
+        } @else if (addressesError()) {
+          <div class="account-notice account-notice-error">
+            <span nz-icon nzType="exclamation-circle" nzTheme="fill"></span>
+            <span>{{ addressesError() }}</span>
+          </div>
+          <button class="link-inline" (click)="loadAddresses()">Try again</button>
+        } @else if (addressList().length === 0 && !addressFormOpen()) {
+          <p class="dash-empty">No saved addresses yet.</p>
+        } @else {
+          <div class="address-list">
+            @for (addr of addressList(); track addr.id) {
+              <div class="address-card">
+                <div class="address-card-body">
+                  @if (addr.label) { <span class="address-label">{{ addr.label }}</span> }
+                  @if (addr.is_default) { <span class="address-default">Default</span> }
+                  <div>{{ addr.address_line }}</div>
+                  <div>{{ addr.city }} {{ addr.postal_code }}</div>
+                </div>
+                <div class="address-card-actions">
+                  <button class="link-inline" (click)="openEditAddress(addr)">Edit</button>
+                  <button class="link-inline link-danger" (click)="deleteAddress(addr.id!)">Delete</button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+        @if (addressFormOpen()) {
+          <form #addrForm="ngForm" (ngSubmit)="saveAddress(addrForm.valid ?? false)" class="address-form" novalidate>
+            @if (addressError()) {
+              <div class="account-notice account-notice-error">
+                <span nz-icon nzType="exclamation-circle" nzTheme="fill"></span>
+                <span>{{ addressError() }}</span>
+              </div>
+            }
+            <label class="field">
+              <span class="field-label">Label <span class="field-optional">(optional, e.g. Home, Office)</span></span>
+              <input class="field-input" type="text" name="label" [(ngModel)]="addressForm.label">
+            </label>
+            <label class="field">
+              <span class="field-label">Address</span>
+              <input class="field-input" type="text" name="address_line" [(ngModel)]="addressForm.address_line" required>
+            </label>
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label">City</span>
+                <input class="field-input" type="text" name="city" [(ngModel)]="addressForm.city" required>
+              </label>
+              <label class="field">
+                <span class="field-label">Postal Code</span>
+                <input class="field-input" type="text" name="postal_code" [(ngModel)]="addressForm.postal_code">
+              </label>
+            </div>
+            <div class="address-form-actions">
+              <button type="submit" class="account-submit" [disabled]="!addrForm.valid || addressSaving()">
+                {{ addressSaving() ? 'Saving…' : 'Save Address' }}
+              </button>
+              <button type="button" class="link-inline" (click)="cancelAddressForm()">Cancel</button>
+            </div>
+          </form>
+        }
+      }
+    </div>
+  }
+</div>

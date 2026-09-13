@@ -1,0 +1,309 @@
+<!-- 3.2 PROMOTIONAL POP-UP — single full image, copy baked into the artwork. -->
+@if (showPopup()) {
+  <div class="promo-overlay" (click)="closePopup()">
+    <div class="promo-popup-v2" (click)="$event.stopPropagation()">
+      <button class="promo-close-v2" (click)="closePopup()" aria-label="Close">
+        <span nz-icon nzType="close" nzTheme="outline"></span>
+      </button>
+
+      @if (promoLink) {
+        <a [href]="promoLink" (click)="closePopup()">
+          <img class="promo-img" [src]="promo.image" [alt]="promoAlt">
+        </a>
+      } @else {
+        <img class="promo-img" [src]="promo.image" [alt]="promoAlt">
+      }
+    </div>
+  </div>
+}
+
+<!-- 3.3 HERO BANNER / SLIDER (style reference: Aarong — full-bleed photo, bottom-left caption) -->
+<section class="hero-v2" (touchstart)="onHeroTouchStart($event)" (touchend)="onHeroTouchEnd($event)">
+  @for (slide of heroSlides; track slide.image; let i = $index) {
+    <div class="hero-v2-slide hero-v2-slide-desktop" [class.active]="i === currentSlide()" [style.background-image]="'url(' + slide.image + ')'"></div>
+    <div class="hero-v2-slide hero-v2-slide-mobile" [class.active]="i === currentSlide()" [style.background-image]="'url(' + slide.mobileImage + ')'"></div>
+    <div class="hero-v2-slide-content" [class.active]="i === currentSlide()">
+      <div class="hero-v2-scrim"></div>
+      <div class="hero-v2-caption">
+        <span class="hero-v2-eyebrow">Handcrafted in Bangladesh</span>
+        <h1 class="hero-v2-tagline">{{ slide.tagline }}</h1>
+        <p class="hero-v2-subtitle">{{ slide.subtitle }}</p>
+        <div class="hero-v2-actions">
+          <button class="hero-v2-cta" [routerLink]="slide.ctaLink">{{ slide.ctaText }}</button>
+          <button class="hero-v2-cta hero-v2-cta-outline" routerLink="/search" [queryParams]="{ collection: 1 }">Collection</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- left/right slider navigation -->
+  <button class="hero-v2-nav hero-v2-nav-left" (click)="prevSlide()" aria-label="Previous slide">
+    <nz-icon nzType="left"></nz-icon>
+  </button>
+  <button class="hero-v2-nav hero-v2-nav-right" (click)="nextSlide()" aria-label="Next slide">
+    <nz-icon nzType="right"></nz-icon>
+  </button>
+
+  <div class="hero-v2-dots">
+    @for (slide of heroSlides; track slide.image; let i = $index) {
+      <button class="hero-v2-dot" [class.active]="i === currentSlide()" (click)="goToSlide(i)" aria-label="Go to slide"></button>
+    }
+  </div>
+</section>
+
+<!-- 3.4 CATEGORY -->
+<section class="container category-section" data-reveal>
+  <div class="section-head">
+    <h2>Category</h2>
+  </div>
+  <div class="scroll-row-wrap">
+    <button class="scroll-arrow scroll-arrow-left" (click)="scrollByAmount(categoryScroll, -1)" aria-label="Scroll left">
+      <nz-icon nzType="left"></nz-icon>
+    </button>
+    <div class="scroll-row" #categoryScroll>
+      @for (cat of featuredCategoryTiles; track cat.name) {
+        <a class="category-card" [routerLink]="cat.link">
+          <div class="category-card-img">
+            <img [src]="cat.image" [alt]="cat.name">
+          </div>
+        </a>
+      }
+    </div>
+    <button class="scroll-arrow scroll-arrow-right" (click)="scrollByAmount(categoryScroll, 1)" aria-label="Scroll right">
+      <nz-icon nzType="right"></nz-icon>
+    </button>
+  </div>
+
+  <!-- Sub Category — scrollable rail for the featured category's children (doc 1.4 order) -->
+  @if (featuredCategory?.children?.length) {
+    <div class="section-head sub-category-head">
+      <h2 class="sub-category-title">{{ featuredCategory?.name }}</h2>
+    </div>
+    <div class="scroll-row-wrap">
+      <button class="scroll-arrow scroll-arrow-left" (click)="scrollByAmount(subCategoryScroll, -1)" aria-label="Scroll left">
+        <nz-icon nzType="left"></nz-icon>
+      </button>
+      <div class="scroll-row scroll-row-sub" #subCategoryScroll>
+        @for (sub of featuredCategory?.children || []; track sub.id) {
+          <a class="category-card category-card-sm" [routerLink]="['/category', featuredCategory!.slug, sub.slug]">
+            <div class="category-card-img">
+              <img [src]="sub.image || bannerImages[0]" [alt]="sub.name">
+              @if (sub.status !== 'active') {
+                <span class="category-tile-soon">Coming Soon</span>
+              }
+            </div>
+          </a>
+        }
+      </div>
+      <button class="scroll-arrow scroll-arrow-right" (click)="scrollByAmount(subCategoryScroll, 1)" aria-label="Scroll right">
+        <nz-icon nzType="right"></nz-icon>
+      </button>
+    </div>
+  }
+
+  <!-- Home Decor tag rail -- same tile shape as the Category row above
+       (.category-card, not the smaller .category-card-sm used for the
+       Women's Fashion sub-category rail). -->
+  @if (homeDecorCategory?.children?.length) {
+    <div class="section-head sub-category-head">
+      <h2 class="sub-category-title">{{ homeDecorCategory?.name }}</h2>
+    </div>
+    <div class="scroll-row-wrap">
+      <button class="scroll-arrow scroll-arrow-left" (click)="scrollByAmount(homeDecorScroll, -1)" aria-label="Scroll left">
+        <nz-icon nzType="left"></nz-icon>
+      </button>
+      <div class="scroll-row" #homeDecorScroll>
+        @for (sub of homeDecorCategory?.children || []; track sub.id) {
+          <a class="category-card" [routerLink]="['/category', 'home-decor', sub.slug]">
+            <div class="category-card-img">
+              <img [src]="sub.image || bannerImages[0]" [alt]="sub.name">
+              @if (sub.status !== 'active') {
+                <span class="category-tile-soon">Coming Soon</span>
+              }
+            </div>
+          </a>
+        }
+      </div>
+      <button class="scroll-arrow scroll-arrow-right" (click)="scrollByAmount(homeDecorScroll, 1)" aria-label="Scroll right">
+        <nz-icon nzType="right"></nz-icon>
+      </button>
+    </div>
+  }
+</section>
+
+<!-- Half banner duo -- two matched lifestyle shots, copy baked into the artwork. -->
+<section class="banner-duo" data-reveal>
+  @for (banner of halfBanners; track banner.image) {
+    <a class="banner-duo-link" [routerLink]="banner.link">
+      <img class="banner-duo-img" [src]="banner.image" [alt]="banner.alt">
+    </a>
+  }
+</section>
+
+<!-- 3.5 NEW ARRIVALS — same square-card scroll rail as Category/Sale for a
+     consistent visual size across all four rails. -->
+<section class="container" style="border-bottom: 1px solid #EDEDED; padding-bottom: 40px;" data-reveal>
+  <div class="section-head">
+    <a class="section-title-link" routerLink="/search" [queryParams]="{ sort: 'newest' }">
+      <h2>New Arrivals</h2>
+    </a>
+  </div>
+  <div class="scroll-row-wrap">
+    <button class="scroll-arrow scroll-arrow-left" (click)="scrollByAmount(newArrivalsScroll, -1)" aria-label="Scroll left">
+      <nz-icon nzType="left"></nz-icon>
+    </button>
+    <div class="products-row" #newArrivalsScroll>
+      @if (newArrivals.length) {
+        @for (product of newArrivals; track product.id){
+          <div class="product product-scroll" [routerLink]="['/item', product.id]">
+            <div class="product-img-wrap">
+              <img class="product-img-primary" [src]="tileImage(product)"/>
+              @if (tileImage(product, 1)) {
+                <img class="product-img-hover" [src]="tileImage(product, 1)"/>
+              }
+              <span class="stock-badge" [class.out]="!isInStock(product)">
+                {{ isInStock(product) ? 'In Stock' : 'Out of Stock' }}
+              </span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center pt-3">
+              <span class="product-id">{{ product.id }}</span>
+              @if (product.rating > 0) {
+                <span class="rating-chip">
+                  <nz-icon nzType="star"></nz-icon>{{ product.rating }}
+                </span>
+              } @else {
+                <span class="rating-chip rating-chip-new">New</span>
+              }
+            </div>
+            <span class="product-name">{{ product.name }}</span>
+            <h4 class="product-price"><b>{{ product.price | currency:'৳' }}</b></h4>
+          </div>
+        }
+      } @else if (loading) {
+        @for (s of skeletonCards; track s) {
+          <div class="product-scroll skeleton-card">
+            <div class="sk sk-img"></div>
+            <div class="sk sk-line sk-line-sm"></div>
+            <div class="sk sk-line"></div>
+            <div class="sk sk-line sk-line-price"></div>
+          </div>
+        }
+      } @else {
+        <div class="products-grid-empty">
+          <nz-icon nzType="gift"></nz-icon>
+          <span>New pieces are on the way — check back soon.</span>
+        </div>
+      }
+    </div>
+    <button class="scroll-arrow scroll-arrow-right" (click)="scrollByAmount(newArrivalsScroll, 1)" aria-label="Scroll right">
+      <nz-icon nzType="right"></nz-icon>
+    </button>
+  </div>
+</section>
+
+<!-- PROMO BANNER (before Sale) — full-bleed image banner (copy baked into the artwork).
+     Swaps to a dedicated mobile crop below 700px (same breakpoint as the
+     taller aspect-ratio in landing.less) instead of just squashing the
+     wide desktop artwork. -->
+<section class="promo-banner" data-reveal>
+  <div class="promo-banner-link">
+    <picture>
+      <source media="(max-width: 700px)" [srcset]="promoBanner.mobileImage">
+      <img class="promo-banner-img" [src]="promoBanner.image" [alt]="promoBanner.alt">
+    </picture>
+  </div>
+</section>
+
+<!-- 3.6 SALES / DISCOUNT — same card design as New Arrivals; arrows sit beside the
+     row instead of stacked above it. -->
+<section class="container" style="border-bottom: 1px solid #EDEDED; padding-bottom: 40px;" data-reveal>
+  <div class="section-head">
+    <a class="section-title-link" routerLink="/search" [queryParams]="{ sale: 1 }">
+      <h2>Sale</h2>
+    </a>
+  </div>
+  <div class="scroll-row-wrap">
+    <button class="scroll-arrow scroll-arrow-left" (click)="scrollByAmount(saleScroll, -1)" aria-label="Scroll left">
+      <nz-icon nzType="left"></nz-icon>
+    </button>
+    <div class="products-row" #saleScroll>
+      @if (saleProducts.length) {
+        @for (product of saleProducts; track product.id) {
+          <div class="product product-scroll" [routerLink]="['/item', product.id]">
+            <div class="product-img-wrap">
+              <img class="product-img-primary" [src]="tileImage(product)"/>
+              @if (tileImage(product, 1)) {
+                <img class="product-img-hover" [src]="tileImage(product, 1)"/>
+              }
+              <span class="stock-badge" [class.out]="!isInStock(product)">
+                {{ isInStock(product) ? 'In Stock' : 'Out of Stock' }}
+              </span>
+              <span class="sale-badge">-{{ discountPercent(product) }}%</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center pt-3">
+              <span class="product-id">{{ product.id }}</span>
+              @if (product.rating > 0) {
+                <span class="rating-chip">
+                  <nz-icon nzType="star"></nz-icon>{{ product.rating }}
+                </span>
+              } @else {
+                <span class="rating-chip rating-chip-new">New</span>
+              }
+            </div>
+            <span class="product-name">{{ product.name }}</span>
+            <h4 class="product-price">
+              <b>{{ product.price | currency:'৳' }}</b>
+              <span class="product-original-price">{{ product.originalPrice | currency:'৳' }}</span>
+            </h4>
+          </div>
+        }
+      } @else if (loading) {
+        @for (s of skeletonCards; track s) {
+          <div class="product-scroll skeleton-card">
+            <div class="sk sk-img"></div>
+            <div class="sk sk-line sk-line-sm"></div>
+            <div class="sk sk-line"></div>
+            <div class="sk sk-line sk-line-price"></div>
+          </div>
+        }
+      } @else {
+        <div class="products-grid-empty">
+          <nz-icon nzType="tag"></nz-icon>
+          <span>No sale items right now — new offers coming soon.</span>
+        </div>
+      }
+    </div>
+    <button class="scroll-arrow scroll-arrow-right" (click)="scrollByAmount(saleScroll, 1)" aria-label="Scroll right">
+      <nz-icon nzType="right"></nz-icon>
+    </button>
+  </div>
+</section>
+
+<!-- AS FEATURED IN — commented out for now per request; re-enable once we
+     have real outlet logos (see .featured-in-wordmark in landing.less, and
+     the featuredIn array in landing.ts).
+<section class="featured-in-section" data-reveal>
+  <p class="featured-in-label">As Featured In</p>
+  <div class="featured-in-row">
+    @for (outlet of featuredIn; track outlet.name) {
+      <span class="featured-in-wordmark">{{ outlet.name }}</span>
+    }
+  </div>
+</section>
+-->
+
+
+<!-- 3.8 TRUST & CONVERSION ELEMENTS -- bordered card row, just above the footer. -->
+<section class="trust-banner" data-reveal>
+  <div class="trust-banner-inner">
+    @for (badge of trustBadges; track badge.label) {
+      <div class="trust-badge">
+        <span class="trust-badge-icon">
+          <nz-icon [nzType]="badge.icon"></nz-icon>
+        </span>
+        <span class="trust-badge-eyebrow">{{ badge.label }}</span>
+      </div>
+    }
+  </div>
+</section>
+

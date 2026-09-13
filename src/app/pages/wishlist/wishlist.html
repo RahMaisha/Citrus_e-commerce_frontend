@@ -1,0 +1,55 @@
+<div class="wishlist-page">
+  <div class="container">
+
+    <div class="wishlist-head">
+      <div>
+        <h1 class="wishlist-title">My Favourites</h1>
+        <p class="wishlist-count">
+          {{ wishlist.count() }} {{ wishlist.count() === 1 ? 'item' : 'items' }} saved
+        </p>
+      </div>
+      @if (wishlist.count() > 0) {
+        <button class="wishlist-clear" (click)="clearAll()">Clear all</button>
+      }
+    </div>
+
+    @if (wishlist.count() === 0) {
+      <div class="wishlist-empty">
+        <span nz-icon nzType="heart" nzTheme="outline" class="empty-icon"></span>
+        <h2>Your favourites list is empty</h2>
+        <p>Tap the heart on any product to save it here for later.</p>
+        <a class="empty-cta" routerLink="/category/womens-fashion">Start Shopping</a>
+      </div>
+    } @else {
+      <div class="wishlist-grid">
+        @for (item of wishlist.items(); track item.id) {
+          <div class="wish-card">
+            <a class="wish-media" [routerLink]="['/item', item.id]">
+              @if (item.image) {
+                <img [src]="item.image" [alt]="item.name">
+              }
+              @if (item.originalPrice > item.price) {
+                <span class="wish-sale">Sale</span>
+              }
+            </a>
+            <button class="wish-remove" (click)="remove(item.id)" aria-label="Remove from favourites">
+              <span nz-icon nzType="close" nzTheme="outline"></span>
+            </button>
+            <div class="wish-body">
+              <span class="wish-cat">{{ item.category }}</span>
+              <a class="wish-name" [routerLink]="['/item', item.id]">{{ item.name }}</a>
+              <div class="wish-price">
+                <span class="now">{{ item.price | currency:'৳' }}</span>
+                @if (item.originalPrice > item.price) {
+                  <span class="was">{{ item.originalPrice | currency:'৳' }}</span>
+                }
+              </div>
+              <a class="wish-view" [routerLink]="['/item', item.id]">View Product</a>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+  </div>
+</div>
