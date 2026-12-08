@@ -1,0 +1,49 @@
+# Photo credits
+
+Demo photography from Unsplash, used under the [Unsplash License](https://unsplash.com/license).
+
+- andrew davies: https://unsplash.com/photos/two-glass-jars-wrapped-in-rope-netting--Fzm1l5zemU
+- manish_ jadhav_photography05: https://unsplash.com/photos/two-women-in-colorful-saris-and-jewelry-00RjvqoILQA
+- Sonu Agvan: https://unsplash.com/photos/woman-in-yellow-and-brown-traditional-dress-09fUy4cAjCU
+- Mina Rad: https://unsplash.com/photos/woman-in-a-long-beige-coat-stands-on-stairs-2O2cXJemDmo
+- Mina Rad: https://unsplash.com/photos/woman-in-a-beige-dress-and-navy-blue-abaya-3sq6JTkxvN0
+- engin akyurt: https://unsplash.com/photos/woman-in-white-eyelet-blouse-5vcMgxyXSTI
+- Aviv Rachmadian: https://unsplash.com/photos/blouses-on-rack-in-clothing-store-7F7kEHj72MQ
+- Annie Spratt: https://unsplash.com/photos/brown-and-white-round-mirror-7gtOBs11-3E
+- mansi shah: https://unsplash.com/photos/a-pair-of-gold-bracelets-sitting-on-top-of-a-wooden-box-8angSQtYgKc
+- Abdul Raheem Kannath: https://unsplash.com/photos/woman-in-a-black-abaya-with-silver-embellishments-8n_t68sEn8Y
+- Sunil Chandra Sharma: https://unsplash.com/photos/two-young-women-in-traditional-red-and-black-saris-B-ANYOMTlJY
+- Ajay Kotipalli: https://unsplash.com/photos/a-woman-in-a-sari-standing-on-a-set-of-stairs-B5AETs1Bitk
+- Milad Aghajohari: https://unsplash.com/photos/a-doll-is-sitting-on-a-shelf-next-to-a-trash-can-CEzai7vXAs0
+- Mina Rad: https://unsplash.com/photos/woman-in-a-patterned-dress-peeking-around-a-corner-F6KM1Olg4oo
+- Elena Putina: https://unsplash.com/photos/white-and-brown-knit-textile-Ghtlefm4tGk
+- malbus pak: https://unsplash.com/photos/a-woman-in-a-black-and-gold-dress-Ia1sFwLy1rU
+- IMANA: https://unsplash.com/photos/woman-in-floral-print-shirt-and-pants-with-plants-JHdFX1BRXz4
+- engin akyurt: https://unsplash.com/photos/person-wearing-red-floral-blouse-L5hi7ylXsAI
+- Abdul Raheem Kannath: https://unsplash.com/photos/elegant-black-abaya-with-floral-embellishments-and-lace-cuffs-MzImhIYa3-I
+- Abdul Raheem Kannath: https://unsplash.com/photos/a-woman-in-a-black-and-white-outfit-is-standing-on-a-set-of-stairs-SZbVjTh3klw
+- Sushanta Rokka: https://unsplash.com/photos/two-women-in-traditional-indian-saris-T-tEK8MrTjY
+- Alyssa Strohmann: https://unsplash.com/photos/hanged-top-on-brown-and-white-clothes-horse-TS--uNw-JqE
+- engin akyurt: https://unsplash.com/photos/person-holding-black-leather-wallet-U4baz7J6YTI
+- IMANA: https://unsplash.com/photos/a-smiling-woman-in-a-pink-floral-blouse-UhBh6y_fQ1U
+- IMANA: https://unsplash.com/photos/woman-in-colorful-patterned-loungewear-with-sunglasses-WlED5TLA2Ew
+- Abayas Boutique: https://unsplash.com/photos/woman-in-elegant-beige-abaya-with-intricate-embroidery-_0jOfN-YiN0
+- AJOY DAS: https://unsplash.com/photos/four-women-in-yellow-and-red-traditional-indian-attire-_Tb6i3B01Aw
+- Mina Rad: https://unsplash.com/photos/two-women-in-elegant-abayas-standing-indoors-adOqgac8v6U
+- Far Chinberdiev: https://unsplash.com/photos/colorful-elephant-ornaments-and-red-tassels-hanging-on-strings-amg0QHh8k74
+- Thiébaud Faix: https://unsplash.com/photos/woman-in-red-hijab-covering-her-face-with-red-textile-blgHYFl4ImU
+- MADEINEGYPT.CA: https://unsplash.com/photos/a-straw-bag-hanging-on-a-wall-bs7kqVg_YnY
+- IMANA: https://unsplash.com/photos/a-woman-in-a-red-floral-outfit-smiles-eGN-jg4TpYA
+- Abdul Raheem Kannath: https://unsplash.com/photos/woman-in-a-black-and-white-abaya-fgd4437E85g
+- Sunil Chandra Sharma: https://unsplash.com/photos/two-young-women-in-traditional-indian-saris-ibw2HnCF0Zo
+- Abdul Raheem Kannath: https://unsplash.com/photos/black-abaya-with-pearl-and-bead-embellishments-on-sleeves-kaWPhnGArTI
+- Simran Sood: https://unsplash.com/photos/a-close-up-of-a-woman-wearing-a-blue-blouse-kzoTCMsDmQE
+- Priscilla Du Preez 🇨🇦: https://unsplash.com/photos/brown-and-white-coat-hanged-on-rack-my5cwTzhmNI
+- Fujiphilm: https://unsplash.com/photos/assorted-color-clothes-lot-hanging-on-wooden-wall-rack-ojZ4wJNUM5w
+- The Hijab Company: https://unsplash.com/photos/a-woman-in-a-blue-dress-sitting-in-front-of-a-mirror-t6NdKWttAZ4
+- abolfazl babaei: https://unsplash.com/photos/young-woman-walking-in-a-tree-lined-park-tMuwjUqqKGY
+- IMANA: https://unsplash.com/photos/woman-in-floral-print-outfit-posing-on-a-patterned-rug-uhLiA16ytps
+- Abdul Raheem Kannath: https://unsplash.com/photos/woman-wears-a-stylish-neutral-colored-abaya-vrQAE65t7Hg
+- IMANA: https://unsplash.com/photos/woman-in-a-vibrant-floral-print-blouse-xCH1vlk-feA
+- Sixteen Miles Out: https://unsplash.com/photos/a-mirror-hanging-on-a-wall-next-to-a-lamp-xIi-9ck6ERQ
+- Sanjay Jain: https://unsplash.com/photos/a-pair-of-gold-bracelets-sitting-on-top-of-a-velvet-cushion-ynts2uDw1ws

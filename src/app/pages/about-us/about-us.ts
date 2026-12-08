@@ -2,12 +2,6 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 
-interface JourneyStep {
-  year: string;
-  title: string;
-  text: string;
-}
-
 interface Feature {
   icon: string;
   title: string;
@@ -29,29 +23,6 @@ interface ValueItem {
   styleUrl: './about-us.less',
 })
 export class AboutUs {
-  journey: JourneyStep[] = [
-    {
-      year: '2019',
-      title: 'The Beginning',
-      text: 'Citrus began in 2019, starting with handcrafted sarees made from premium fabrics and detailed embroidery work. What set us apart from the start was simple: real craftsmanship, honest quality, and pieces made with care rather than mass-produced on a line.',
-    },
-    {
-      year: '2021',
-      title: 'Our First Outlet',
-      text: 'As demand grew and more people discovered what made Citrus different, we opened our first physical outlet in 2021 — giving customers a place to see, touch, and experience our handcrafted pieces in person, alongside our growing online presence.',
-    },
-    {
-      year: 'Today',
-      title: 'A Multi-Category Brand',
-      text: "Citrus has expanded well beyond sarees. Our catalog now spans Women's fashion (sarees, abayas, three-piece and two-piece sets, kurtis, blouses, hijabs, scarves), Jewellery (traditional, handmade, and resin pieces), Accessories, Home & Living, Gifts, Men's wear, and Kids' wear — all rooted in the same handcrafted philosophy we started with.",
-    },
-    {
-      year: "What's Next",
-      title: 'Growing Closer to You',
-      text: "We're actively working on opening new outlets across Bangladesh — coming soon — to bring the Citrus experience closer to more customers, alongside continued growth of our online storefront to better serve customers across the country and the diaspora abroad.",
-    },
-  ];
-
   features: Feature[] = [
     {
       icon: 'scissor',
@@ -71,7 +42,7 @@ export class AboutUs {
     {
       icon: 'global',
       title: 'Rooted in Bangladesh, Reaching the World',
-      text: 'From our home base in Dhaka, we now serve customers across Bangladesh and ship internationally to the diaspora and global customers who want a piece of home, wherever they are.',
+      text: 'Designed around Bangladeshi craft traditions, for shoppers at home and abroad.',
     },
   ];
 

@@ -82,7 +82,7 @@ function buildColors(variants: ApiProductVariant[], images: ApiProductImage[], s
  * Every product in the live catalogue currently comes back with `images: []`,
  * which would render blank tiles and an empty gallery. Rather than ship holes,
  * fall back to the artwork bundled with the frontend, matched on slug (the
- * bundled ids are upper-case, e.g. NBH-S001, while API slugs are lower-case).
+ * bundled ids are upper-case, e.g. CT-S001, while API slugs are lower-case).
  * Any product whose images the admin later uploads takes precedence
  * automatically — this only ever fills a gap, it never overrides the API.
  */

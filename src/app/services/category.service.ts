@@ -62,7 +62,7 @@ export class CategoryService {
     this.loaded = true;
     this.menu.get('header').subscribe(items => {
       const tree = this.menuToCategories(items);
-      this.categoryTree.set(tree.length ? tree : (environment.production ? [] : FALLBACK_CATEGORIES));
+      this.categoryTree.set(tree.length ? tree : (environment.production && !environment.demo ? [] : FALLBACK_CATEGORIES));
     });
   }
 
@@ -164,7 +164,7 @@ export class CategoryService {
           total: res.total ?? (res.data?.length ?? 0),
         })),
         catchError(() => {
-          if (environment.production) {
+          if (environment.production && !environment.demo) {
             console.error('Citrus API request failed; showing empty result instead of stale mock data.');
             return of({ data: [], current_page: 1, last_page: 1, per_page: 0, total: 0, error: true } as Paginated<Product>);
           }

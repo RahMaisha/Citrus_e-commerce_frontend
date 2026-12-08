@@ -7,7 +7,8 @@ import { registerLocaleData } from '@angular/common';
 import en from '@angular/common/locales/en';
 import { FormsModule } from '@angular/forms';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideHttpClient, withInterceptors, withInterceptorsFromDi} from '@angular/common/http';
+import {demoInterceptor} from './services/demo.interceptor';
 import {provideNzIcons} from './icons-provider';
 
 registerLocaleData(en);
@@ -26,6 +27,7 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     provideHttpClient(
       withInterceptorsFromDi(),
+      withInterceptors([demoInterceptor]),
     ),
   ]
 };

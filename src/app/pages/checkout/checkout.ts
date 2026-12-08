@@ -1,6 +1,5 @@
 import {Component, OnInit, inject} from '@angular/core';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
-import emailjs from '@emailjs/browser';
 import {debounceTime, distinctUntilChanged, firstValueFrom} from 'rxjs';
 import {NzFormModule} from 'ng-zorro-antd/form';
 import {NzIconModule} from 'ng-zorro-antd/icon';
@@ -336,6 +335,10 @@ export class Checkout implements OnInit {
   }
 
   async placeOrder(): Promise<void> {
+    if (environment.demo) {
+      this.message.info('This is a demo shop, so no order was placed and nothing was sent.');
+      return;
+    }
     if (this.form.invalid) {
       // markAsTouched() alone doesn't emit statusChanges, which is what
       // nz-form-control actually listens on to paint its red error state —
@@ -403,12 +406,6 @@ export class Checkout implements OnInit {
         // whole regardless of how little of it the order needed.
         gift_card_codes: this.quote?.gift_card_codes ?? [],
       }));
-
-      // Best-effort shop notification. The order is already committed at this
-      // point, so a mail failure must not fail the checkout.
-      await this.notifyByEmail(order.order_number, { fullName, phone, email, address, apartment, city, postalCode, notes })
-        .catch(() => null);
-
       this.cartService.clear();
       this.quote = null;
       this.router.navigate(['/order-confirmation'], { state: { order } });
@@ -445,30 +442,5 @@ export class Checkout implements OnInit {
       if (err.status === 0) return 'Could not reach the server. Please check your connection.';
     }
     return 'Something went wrong. Please try again or contact us directly.';
-  }
-
-  private notifyByEmail(orderNumber: string, f: Record<string, string>): Promise<unknown> {
-    const itemLines = this.cartItems
-      .map(i => `• ${i.name} (${i.color} / ${i.size}) × ${i.quantity} = ৳${(i.price * i.quantity).toLocaleString()}`)
-      .join('\n');
-
-    return emailjs.send(
-      environment.emailjs.serviceId,
-      environment.emailjs.templateId,
-      {
-        order_number:     orderNumber,
-        customer_name:    f['fullName'],
-        customer_phone:   f['phone'],
-        customer_email:   f['email'] || '—',
-        delivery_address: [f['address'], f['apartment'], f['city'], f['postalCode']].filter(Boolean).join(', '),
-        delivery_notes:   f['notes'] || '—',
-        order_items:      itemLines,
-        subtotal:         `৳${this.subtotal.toLocaleString()}`,
-        shipping:         this.shipping === 0 ? 'FREE' : `৳${this.shipping.toLocaleString()}`,
-        total:            `৳${this.total.toLocaleString()}`,
-        order_date:       new Date().toLocaleString('en-BD', { timeZone: 'Asia/Dhaka' }),
-      },
-      environment.emailjs.publicKey,
-    );
   }
 }

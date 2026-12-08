@@ -1,10 +1,8 @@
 // src/environments/environment.prod.ts
 export const environment = {
   production: true,
-  apiUrl: 'https://citrus-api.ntilearnbd.com/api',
-  emailjs: {
-    serviceId: 'service_40gqqrb',
-    templateId: 'template_ng49mod',
-    publicKey: 'tYf0j6BdSFqvLAIgE',
-  },
+  // GitHub Pages serves static files only, so the hosted site runs on sample data.
+  // Once the Laravel API is deployed, set apiUrl to it and turn demo off.
+  demo: true,
+  apiUrl: 'https://api.citrus.example/api',
 };

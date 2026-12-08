@@ -126,9 +126,7 @@ export class Landing implements OnInit, AfterViewInit, OnDestroy {
   // Overwritten by the admin Popup module (GET /api/popup) when one is live;
   // the backend currently returns `{ data: null }`, so this shipped artwork is
   // what renders until a campaign is scheduled.
-  promo: PromoPopupContent = {
-    image: 'POPUP.webp',
-  };
+  promo: PromoPopupContent = { image: '' };
   promoAlt = '';
   // The "Explore Our Collections" button is drawn into the artwork itself,
   // not a real element — without a real href behind it, the whole popup was
@@ -192,14 +190,7 @@ export class Landing implements OnInit, AfterViewInit, OnDestroy {
   // No licensed logo files exist yet, so each outlet renders as a plain
   // typographic wordmark (styled in landing.less) instead of an <img>.
   // Swap to real logo files once they're available.
-  featuredIn: FeaturedInLogo[] = [
-    { name: 'Channel i' },
-    { name: 'Al Jazeera' },
-    { name: 'The Daily Star' },
-    { name: 'Prothom Alo' },
-    { name: 'Somoy TV' },
-    { name: 'BBC Bangla' },
-  ];
+  featuredIn: FeaturedInLogo[] = [];
 
   // Placeholder count for the shimmer skeleton cards shown while products load.
   skeletonCards = [0, 1, 2, 3];
@@ -233,15 +224,13 @@ export class Landing implements OnInit, AfterViewInit, OnDestroy {
       this.promo = { image: popup.image };
       this.promoAlt = popup.title ?? '';
       this.promoLink = popup.link_url ?? null;
+      this.schedulePopup();
     });
 
     // Auto-rotate hero slides every 5s.
     this.slideTimer = setInterval(() => this.nextSlide(), 5000);
 
     // Newsletter pop-up — a beat after landing, once per browser session.
-    if (typeof sessionStorage === 'undefined' || !sessionStorage.getItem(this.popupDismissKey)) {
-      setTimeout(() => this.showPopup.set(true), 1100);
-    }
   }
 
   ngAfterViewInit() {
@@ -299,6 +288,12 @@ export class Landing implements OnInit, AfterViewInit, OnDestroy {
     );
 
     targets.forEach((el) => this.revealObserver!.observe(el));
+  }
+
+  private schedulePopup(): void {
+    if (typeof sessionStorage === 'undefined' || !sessionStorage.getItem(this.popupDismissKey)) {
+      setTimeout(() => this.showPopup.set(true), 1100);
+    }
   }
 
   closePopup(): void {

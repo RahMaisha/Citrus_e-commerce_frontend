@@ -151,7 +151,7 @@ export class Faqs {
       questions: [
         {
           q: 'How can I contact Citrus?',
-          a: 'You can reach us anytime at info@citrus.com or through our Contact Us page. Our office is located at 4th Floor, Lily Pond Center, 3 RK Mission Rd, Dhaka 1203.',
+          a: 'You can reach us anytime at info@citrus.example or through our Contact Us page. Our office is located at Dhaka, Bangladesh.',
         },
         {
           q: 'Do you have a physical store I can visit?',

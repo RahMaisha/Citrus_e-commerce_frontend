@@ -95,7 +95,7 @@ export class ProductService {
    * results" rather than as a silently wrong catalogue.
    */
   private onApiError<T>(devFallback: T, prodFallback: T): Observable<T> {
-    if (!environment.production) return of(devFallback);
+    if (!environment.production || environment.demo) return of(devFallback);
     console.error('Citrus API request failed; showing empty result instead of stale mock data.');
     return of(prodFallback);
   }

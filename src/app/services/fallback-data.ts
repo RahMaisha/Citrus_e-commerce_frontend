@@ -26,7 +26,7 @@ import { Product } from '../models/product.model';
 export const FALLBACK_CATEGORIES: Category[] = [
   {
     id: 1, name: "Women's Fashion", slug: 'womens-fashion', parent_id: null, status: 'active', sort_order: 1,
-    image: 'products/a1.jpg.jpeg',
+    image: 'products/abaya-01.jpg',
     children: [
       { id: 11, name: 'Abaya', slug: 'abaya', parent_id: 1, status: 'active', sort_order: 1, image: 'subs/abaya.jpg' },
       { id: 14, name: 'Co-Ord Set', slug: 'co-ord-set', parent_id: 1, status: 'active', sort_order: 2, image: 'subs/co-ords.jpg' },
@@ -39,16 +39,16 @@ export const FALLBACK_CATEGORIES: Category[] = [
     id: 2, name: 'Jewellery', slug: 'jewellery', parent_id: null, status: 'coming_soon', sort_order: 2,
     image: 'category/jwellery.jpg',
     children: [
-      { id: 21, name: 'Earrings', slug: 'earrings', parent_id: 2, status: 'active', sort_order: 1, image: 'products/SR02_1.png' },
-      { id: 22, name: 'Necklaces', slug: 'necklaces', parent_id: 2, status: 'active', sort_order: 2, image: 'products/SR02_1.png' },
-      { id: 23, name: 'Necklace Sets', slug: 'necklace-sets', parent_id: 2, status: 'active', sort_order: 3, image: 'products/SR02_1.png' },
-      { id: 24, name: 'Bracelets & Bangles', slug: 'bracelets-bangles', parent_id: 2, status: 'active', sort_order: 4, image: 'products/SR02_1.png' },
-      { id: 25, name: 'Rings', slug: 'rings', parent_id: 2, status: 'active', sort_order: 5, image: 'products/SR02_1.png' },
-      { id: 26, name: 'Nose Pins', slug: 'nose-pins', parent_id: 2, status: 'active', sort_order: 6, image: 'products/SR02_1.png' },
-      { id: 27, name: 'Anklets', slug: 'anklets', parent_id: 2, status: 'active', sort_order: 7, image: 'products/SR02_1.png' },
-      { id: 28, name: 'Lockets & Pendants', slug: 'lockets-pendants', parent_id: 2, status: 'active', sort_order: 8, image: 'products/SR02_1.png' },
-      { id: 29, name: 'Hair Accessories', slug: 'hair-accessories', parent_id: 2, status: 'active', sort_order: 9, image: 'products/SR02_1.png' },
-      { id: 30, name: 'Jewellery Box', slug: 'jewellery-box', parent_id: 2, status: 'active', sort_order: 10, image: 'products/SR02_1.png' },
+      { id: 21, name: 'Earrings', slug: 'earrings', parent_id: 2, status: 'active', sort_order: 1, image: 'category/jwellery.jpg' },
+      { id: 22, name: 'Necklaces', slug: 'necklaces', parent_id: 2, status: 'active', sort_order: 2, image: 'category/jwellery.jpg' },
+      { id: 23, name: 'Necklace Sets', slug: 'necklace-sets', parent_id: 2, status: 'active', sort_order: 3, image: 'category/jwellery.jpg' },
+      { id: 24, name: 'Bracelets & Bangles', slug: 'bracelets-bangles', parent_id: 2, status: 'active', sort_order: 4, image: 'category/jwellery.jpg' },
+      { id: 25, name: 'Rings', slug: 'rings', parent_id: 2, status: 'active', sort_order: 5, image: 'category/jwellery.jpg' },
+      { id: 26, name: 'Nose Pins', slug: 'nose-pins', parent_id: 2, status: 'active', sort_order: 6, image: 'category/jwellery.jpg' },
+      { id: 27, name: 'Anklets', slug: 'anklets', parent_id: 2, status: 'active', sort_order: 7, image: 'category/jwellery.jpg' },
+      { id: 28, name: 'Lockets & Pendants', slug: 'lockets-pendants', parent_id: 2, status: 'active', sort_order: 8, image: 'category/jwellery.jpg' },
+      { id: 29, name: 'Hair Accessories', slug: 'hair-accessories', parent_id: 2, status: 'active', sort_order: 9, image: 'category/jwellery.jpg' },
+      { id: 30, name: 'Jewellery Box', slug: 'jewellery-box', parent_id: 2, status: 'active', sort_order: 10, image: 'category/jwellery.jpg' },
     ],
   },
   {
@@ -74,14 +74,14 @@ export const FALLBACK_CATEGORIES: Category[] = [
  * This is temporary: once the admin panel can manage products, these get
  * entered there instead and this file goes back to being just a fallback.
  *
- * PLACEHOLDER SALE PRICING: 6 products below (NBH-S002, NBH-S005, SR02, SR05,
+ * PLACEHOLDER SALE PRICING: 6 products below (CT-S002, CT-S005, SR02, SR05,
  * AB02, AB04) have a demo ~15-20% originalPrice markup so the landing page's
  * Sale rail isn't empty. None of this is real — swap in actual sale prices
  * (or remove the markup to pull an item off sale) whenever you have them.
  */
 export const FALLBACK_PRODUCTS: Product[] = [
   {
-    id: 'NBH-S001',
+    id: 'CT-S001',
     name: 'Bloom',
     category: 'Designer Blouse',
     category_slug: 'womens-fashion',
@@ -93,12 +93,12 @@ export const FALLBACK_PRODUCTS: Product[] = [
     description: 'Elegant designer blouse crafted with premium Batik soft silk featuring exquisite Aari work, Batik print, and Kori lace detailing. Perfect for special occasions with boutique finishing and quality checks.',
     sizes: ['36', '38', '40', '42', '44'],
     colors: [
-      { name: 'Yellow', hex: '#FFFF00', images: ['products/NBH_S001.png'] },
-      { name: 'Lavender', hex: '#E6E6FA', images: ['products/NBH_S001.png'] },
-      { name: 'Paste', hex: '#F8EBDD', images: ['products/NBH_S001.png'] },
-      { name: 'Hot Pink', hex: '#FF69B4', images: ['products/NBH_S001.png'] },
-      { name: 'Pinkish Multi', hex: '#FFC0CB', images: ['products/NBH_S001.png'] },
-      { name: 'Light Olive', hex: '#808000', images: ['products/NBH_S001.png'] },
+      { name: 'Yellow', hex: '#FFFF00', images: ['products/blouse-01.jpg'] },
+      { name: 'Lavender', hex: '#E6E6FA', images: ['products/blouse-01.jpg'] },
+      { name: 'Paste', hex: '#F8EBDD', images: ['products/blouse-01.jpg'] },
+      { name: 'Hot Pink', hex: '#FF69B4', images: ['products/blouse-01.jpg'] },
+      { name: 'Pinkish Multi', hex: '#FFC0CB', images: ['products/blouse-01.jpg'] },
+      { name: 'Light Olive', hex: '#808000', images: ['products/blouse-01.jpg'] },
     ],
     features: [
       'Premium Batik Soft Silk Fabric',
@@ -111,7 +111,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     inStock: 8,
   },
   {
-    id: 'NBH-S002',
+    id: 'CT-S002',
     name: 'Ruffled Drape',
     category: 'Designer Blouse',
     category_slug: 'womens-fashion',
@@ -123,11 +123,11 @@ export const FALLBACK_PRODUCTS: Product[] = [
     description: 'A chic designer saree with ruffled drape detailing crafted from premium Fendy and Sarawisky fabrics. Features sequence embroidery and boutique-quality finishing, perfect for elegant occasions.',
     sizes: ['36', '38', '40', '42', '44'],
     colors: [
-      { name: 'Ash', hex: '#B2BEB5', images: ['products/NBH_S002.png'] },
-      { name: 'Meron', hex: '#800000', images: ['products/NBH_S002.png'] },
-      { name: 'Light Purple', hex: '#B19CD9', images: ['products/NBH_S002.png'] },
-      { name: 'Deep Purple', hex: '#4B0082', images: ['products/NBH_S002.png'] },
-      { name: 'Pink', hex: '#FFC0CB', images: ['products/NBH_S002.png'] },
+      { name: 'Ash', hex: '#B2BEB5', images: ['products/blouse-02.jpg'] },
+      { name: 'Meron', hex: '#800000', images: ['products/blouse-02.jpg'] },
+      { name: 'Light Purple', hex: '#B19CD9', images: ['products/blouse-02.jpg'] },
+      { name: 'Deep Purple', hex: '#4B0082', images: ['products/blouse-02.jpg'] },
+      { name: 'Pink', hex: '#FFC0CB', images: ['products/blouse-02.jpg'] },
     ],
     features: [
       'Premium Fabrics: Fendy & Sarawisky',
@@ -139,7 +139,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     inStock: 10,
   },
   {
-    id: 'NBH-S003',
+    id: 'CT-S003',
     name: 'Nightingale',
     category: 'Designer Blouse',
     category_slug: 'womens-fashion',
@@ -151,10 +151,10 @@ export const FALLBACK_PRODUCTS: Product[] = [
     description: 'Graceful saree crafted with premium Fendy fabric. Features sequence and kachputi karchupi embroidery, exuding sophistication and artisanal elegance.',
     sizes: ['36', '38', '40', '42', '44'],
     colors: [
-      { name: 'Pink', hex: '#FFC0CB', images: ['products/NBH_S003.jpg'] },
-      { name: 'Copper', hex: '#B87333', images: ['products/NBH_S003.jpg'] },
-      { name: 'Black', hex: '#000000', images: ['products/NBH_S003.jpg'] },
-      { name: 'Maroon', hex: '#800000', images: ['products/NBH_S003.jpg'] },
+      { name: 'Pink', hex: '#FFC0CB', images: ['products/blouse-03.jpg'] },
+      { name: 'Copper', hex: '#B87333', images: ['products/blouse-03.jpg'] },
+      { name: 'Black', hex: '#000000', images: ['products/blouse-03.jpg'] },
+      { name: 'Maroon', hex: '#800000', images: ['products/blouse-03.jpg'] },
     ],
     features: [
       'Premium Fabric: Fendy',
@@ -165,7 +165,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     inStock: 8,
   },
   {
-    id: 'NBH-S004',
+    id: 'CT-S004',
     name: 'Limelight',
     category: 'Designer Blouse & Coaty Set',
     category_slug: 'womens-fashion',
@@ -177,8 +177,8 @@ export const FALLBACK_PRODUCTS: Product[] = [
     description: 'Luxurious silk ensemble featuring intricate embroidery and lacework. Designed with a full-sleeve coaty for a statement look that balances tradition and modern style.',
     sizes: ['36', '38', '40', '42', '44'],
     colors: [
-      { name: 'Olive', hex: '#808000', images: ['products/NBH_S004.png'] },
-      { name: 'Ash', hex: '#B2BEB5', images: ['products/NBH_S004.png'] },
+      { name: 'Olive', hex: '#808000', images: ['products/blouse-04.jpg'] },
+      { name: 'Ash', hex: '#B2BEB5', images: ['products/blouse-04.jpg'] },
     ],
     features: [
       'Premium Fabric: Silk',
@@ -190,7 +190,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     inStock: 6,
   },
   {
-    id: 'NBH-S005',
+    id: 'CT-S005',
     name: 'Golden Vine',
     category: 'Designer Blouse',
     category_slug: 'womens-fashion',
@@ -202,9 +202,9 @@ export const FALLBACK_PRODUCTS: Product[] = [
     description: 'Elegant designer saree made from premium Organza fabric with hand-painted details. Features gota patti and sequence embroidery for a luxurious and artistic finish.',
     sizes: ['36', '38', '40', '42', '44'],
     colors: [
-      { name: 'Peacock Blue', hex: '#1F75FE', images: ['products/NBH_S005.png'] },
-      { name: 'Green', hex: '#008000', images: ['products/NBH_S005.png'] },
-      { name: 'White', hex: '#FFFFFF', images: ['products/NBH_S005.png'] },
+      { name: 'Peacock Blue', hex: '#1F75FE', images: ['products/blouse-05.jpg'] },
+      { name: 'Green', hex: '#008000', images: ['products/blouse-05.jpg'] },
+      { name: 'White', hex: '#FFFFFF', images: ['products/blouse-05.jpg'] },
     ],
     features: [
       'Premium Fabric: Organza',
@@ -216,7 +216,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     inStock: 7,
   },
   {
-    id: 'NBH-S006',
+    id: 'CT-S006',
     name: "Queen's Pandant",
     category: 'Designer Blouse',
     category_slug: 'womens-fashion',
@@ -228,10 +228,10 @@ export const FALLBACK_PRODUCTS: Product[] = [
     description: 'An exquisite saree design crafted with premium Fendy fabric and detailed Karchupi work. A regal choice with a stunning palette perfect for festive and royal occasions.',
     sizes: ['36', '38', '40', '42', '44'],
     colors: [
-      { name: 'Orange', hex: '#FFA500', images: ['products/NBH_S006.png'] },
-      { name: 'Blue', hex: '#0000FF', images: ['products/NBH_S006.png'] },
-      { name: 'Golden', hex: '#FFD700', images: ['products/NBH_S006.png'] },
-      { name: 'Silver', hex: '#C0C0C0', images: ['products/NBH_S006.png'] },
+      { name: 'Orange', hex: '#FFA500', images: ['products/blouse-06.jpg'] },
+      { name: 'Blue', hex: '#0000FF', images: ['products/blouse-06.jpg'] },
+      { name: 'Golden', hex: '#FFD700', images: ['products/blouse-06.jpg'] },
+      { name: 'Silver', hex: '#C0C0C0', images: ['products/blouse-06.jpg'] },
     ],
     features: [
       'Premium Fabric: Fendy',
@@ -254,7 +254,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Bloom — Premium Fabric: Made from high-quality, lightweight Organza/Tissue fabric that offers a subtle, luxurious sheen and a semi-transparent, breezy feel.',
     sizes: ['Free Size'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/SR01_1.jpeg', 'products/SR01_2.jpeg'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/saree-01.jpg', 'products/saree-02.jpg'] }],
     features: [
       'Product Type: Georgette Saree',
       'Fabric & Material:Premium Fabric: Made from high-quality, lightweight Organza/Tissue fabric that offers a subtle, luxurious sheen and a semi-transparent, breezy feel.',
@@ -276,7 +276,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Ruffled Drape — Premium Soft Net / Organza base with an all-over sequin finish that catches the light beautifully.',
     sizes: ['Free Size'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/SR02_1.png'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/saree-03.jpg'] }],
     features: [
       'Product Type:Gorgeous Party Saree',
       'Fabric & Material:Premium Soft Net / Organza base with an all-over sequin finish that catches the light beautifully.',
@@ -298,7 +298,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Nightingale — Premium Soft Organza / Tissue Silk base—delicate, lightweight, and offers a beautiful, subtle sheen.',
     sizes: ['Free Size'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/SR03_1.png'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/saree-04.jpg'] }],
     features: [
       'Product Type:Festive / Party Saree',
       'Fabric & Material:Premium Soft Organza / Tissue Silk base—delicate, lightweight, and offers a beautiful, subtle sheen.',
@@ -320,7 +320,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Limelight — Premium Metallic Silk / Satin Blend base—features a rich gloss, smooth texture, and an incredibly fluid drape.',
     sizes: ['Free Size'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/SR04_1.jpeg'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/saree-05.jpg'] }],
     features: [
       'Product Type : Luxury Fusion / Party Saree',
       'Fabric & Material: Premium Metallic Silk / Satin Blend base—features a rich gloss, smooth texture, and an incredibly fluid drape.',
@@ -342,7 +342,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Golden  Vine — Premium Soft Organza base—semi-transparent, lightweight, crisp, and holds drape lines elegantly.',
     sizes: ['Free Size'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/SR05_1.png'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/saree-06.jpg'] }],
     features: [
       'Product Type : Designer Festive / Party Saree',
       'Fabric & Material:Premium Soft Organza base—semi-transparent, lightweight, crisp, and holds drape lines elegantly.',
@@ -364,7 +364,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Queens Pandat — Premium Metallic Tissue Silk / Soft Organza blend—exceptionally lightweight, smooth, and boasting a rich, luminous glossy sheen.',
     sizes: ['Free Size'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/SR06_1.jpeg'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/saree-07.jpg'] }],
     features: [
       'Product Type : Designer Festive / Party Saree',
       'Fabric & Material:Premium Metallic Tissue Silk / Soft Organza blend—exceptionally lightweight, smooth, and boasting a rich, luminous glossy sheen.',
@@ -386,7 +386,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Sawsan — Jafran and Sequence Fabric (Sequin)',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/a4.jpg.jpeg'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-04.jpg'] }],
     features: [
       'Fabric: Jafran and Sequence Fabric (Sequin)',
       'Available Sizes: 38,40,42, 44,46, 48,50',
@@ -405,7 +405,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Serene — Soft Georgette or Wrinkled Cotton.',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/a5.jpg.jpeg'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-05.jpg'] }],
     features: [
       'Fabric:Soft Georgette or Wrinkled Cotton.',
       'Available Sizes: 38,40,42, 44,46, 48,50',
@@ -424,7 +424,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Wardah — Moslin Tissue & Vangchur',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/a6.jpg.jpeg'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-06.jpg'] }],
     features: [
       'Fabric:Moslin Tissue & Vangchur',
       'Available Sizes: 38,40,42, 44,46, 48,50',
@@ -443,7 +443,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Noor Golap — Moslin Tissue & Foil Jersey',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/a7.jpg.jpeg'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-07.jpg'] }],
     features: [
       'Fabric: Moslin Tissue & Foil Jersey',
       'Available Sizes: 38,40,42, 44,46, 48,50',
@@ -462,7 +462,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Rania — Main Body: An all-over sequin georgette/mesh or a heavy metallic shimmer lurex knit, giving it a dazzling, fully glittered texture that catches the light from every angle.Sleeve Cuffs: High-shine Silver Tissue or Satin, finished with delicate hanging bead work.',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/a8.jpg.jpeg'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-08.jpg'] }],
     features: [
       'Fabric: Main Body: An all-over sequin georgette/mesh or a heavy metallic shimmer lurex knit, giving it a dazzling, fully glittered texture that catches the light from every angle.Sleeve Cuffs: High-shine Silver Tissue or Satin, finished with delicate hanging bead work.',
       'Available Sizes: 38,40,42, 44,46, 48,50',
@@ -481,7 +481,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Rozalin — Moslin Tissue &Zafran',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/a9.jpg.jpeg'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-09.jpg'] }],
     features: [
       'Fabric: Moslin Tissue &Zafran',
       'Available Sizes: 38,40,42, 44,46, 48,50',
@@ -500,7 +500,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Miner — Moslin Tissue & Vangchur',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/a10.jpg.jpeg'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-10.jpg'] }],
     features: [
       'Fabric: Moslin Tissue & Vangchur',
       'Available Sizes: 38,40,42, 44,46, 48,50',
@@ -519,7 +519,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Nawra — Moslin Tissue & Vangchur',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/a11.jpg.jpeg'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-11.jpg'] }],
     features: [
       'Fabric: Moslin Tissue & Vangchur',
       'Available Sizes: 38,40,42, 44,46, 48,50',
@@ -538,7 +538,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Amira — Foil Jersey & Fendy',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/a12.jpg.jpeg'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-12.jpg'] }],
     features: [
       'Fabric:Foil Jersey & Fendy',
       'Available Sizes: 38,40,42, 44,46, 48,50',
@@ -557,7 +557,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Husn — Vanghur & Tissu',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/a13.jpg.jpeg'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-13.jpg'] }],
     features: [
       'Fabric:Vanghur & Tissu',
       'Available Sizes: 38,40,42, 44,46, 48,50',
@@ -576,7 +576,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     reviews: 0,
     description: 'Eco-Kaptan — Cotton',
     sizes: ['S', 'M', 'L'],
-    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/a1.jpg.jpeg', 'products/a2.jpg.jpeg', 'products/a3.jpg.jpeg'] }],
+    colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-01.jpg', 'products/abaya-02.jpg', 'products/abaya-03.jpg'] }],
     features: [
       'Fabric: Cotton',
       'Available Sizes: S,M,L',

@@ -7,7 +7,6 @@ import {Checkout} from './pages/checkout/checkout';
 import {ReturnPolicy} from './pages/return-policy/return-policy';
 import {PagePlaceholder} from './pages/page-placeholder/page-placeholder';
 import {AboutUs} from './pages/about-us/about-us';
-import {OurPeople} from './pages/our-people/our-people';
 import {TermsConditions} from './pages/terms-conditions/terms-conditions';
 import {PrivacyPolicy} from './pages/privacy-policy/privacy-policy';
 import {CookiePolicy} from './pages/cookie-policy/cookie-policy';
@@ -56,7 +55,6 @@ export const routes: Routes = [
 
   // Who We Are
   { path: 'about-us', component: AboutUs },
-  { path: 'our-people', component: OurPeople },
   { path: 'artisans', component: PagePlaceholder, data: { title: 'Artisans' } },
   { path: 'careers', component: PagePlaceholder, data: { title: 'Careers' } },
   { path: 'news-events', component: PagePlaceholder, data: { title: 'News & Events' } },

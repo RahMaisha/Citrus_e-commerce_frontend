@@ -17,7 +17,7 @@ export interface ProductVariant {
 }
 
 export interface Product {
-  id: string;                 // SKU, e.g. 'NBH-S001' — used as the route/API identifier
+  id: string;                 // SKU, e.g. 'CT-S001' — used as the route/API identifier
   db_id?: number;              // real numeric backend id — needed for reviews/wishlist endpoints keyed by id, not slug
   name: string;
   category: string;           // display name, e.g. 'Designer Blouse'
