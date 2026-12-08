@@ -82,7 +82,7 @@ export const FALLBACK_CATEGORIES: Category[] = [
 export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'CT-S001',
-    name: 'Bloom',
+    name: 'Scarlet Daisy Tie Top',
     category: 'Designer Blouse',
     category_slug: 'womens-fashion',
     subcategory_slug: 'blouse',
@@ -112,7 +112,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'CT-S002',
-    name: 'Ruffled Drape',
+    name: 'Rose Garden Bow Blouse',
     category: 'Designer Blouse',
     category_slug: 'womens-fashion',
     subcategory_slug: 'blouse',
@@ -140,7 +140,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'CT-S003',
-    name: 'Nightingale',
+    name: 'Coral Hibiscus Shirt',
     category: 'Designer Blouse',
     category_slug: 'womens-fashion',
     subcategory_slug: 'blouse',
@@ -166,7 +166,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'CT-S004',
-    name: 'Limelight',
+    name: 'White Eyelet Peplum Top',
     category: 'Designer Blouse & Coaty Set',
     category_slug: 'womens-fashion',
     subcategory_slug: 'blouse',
@@ -191,7 +191,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'CT-S005',
-    name: 'Golden Vine',
+    name: 'Ivory Button-Down Blouse',
     category: 'Designer Blouse',
     category_slug: 'womens-fashion',
     subcategory_slug: 'blouse',
@@ -217,7 +217,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'CT-S006',
-    name: "Queen's Pandant",
+    name: 'Turquoise Ikat Tunic Set',
     category: 'Designer Blouse',
     category_slug: 'womens-fashion',
     subcategory_slug: 'blouse',
@@ -244,7 +244,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'SR01',
-    name: 'Bloom',
+    name: 'Crimson Festive Silk Saree',
     category: 'Saree',
     category_slug: 'womens-fashion',
     subcategory_slug: 'saree',
@@ -252,7 +252,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 7500.00,
     rating: 0,
     reviews: 0,
-    description: 'Bloom — Premium Fabric: Made from high-quality, lightweight Organza/Tissue fabric that offers a subtle, luxurious sheen and a semi-transparent, breezy feel.',
+    description: 'Crimson Festive Silk Saree — Premium Fabric: Made from high-quality, lightweight Organza/Tissue fabric that offers a subtle, luxurious sheen and a semi-transparent, breezy feel.',
     sizes: ['Free Size'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/saree-01.jpg', 'products/saree-02.jpg'] }],
     features: [
@@ -266,7 +266,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'SR02',
-    name: 'Ruffled Drape',
+    name: 'Black & Red Festival Saree',
     category: 'Saree',
     category_slug: 'womens-fashion',
     subcategory_slug: 'saree',
@@ -274,7 +274,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 7200.00,
     rating: 0,
     reviews: 0,
-    description: 'Ruffled Drape — Premium Soft Net / Organza base with an all-over sequin finish that catches the light beautifully.',
+    description: 'Black & Red Festival Saree — Premium Soft Net / Organza base with an all-over sequin finish that catches the light beautifully.',
     sizes: ['Free Size'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/saree-03.jpg'] }],
     features: [
@@ -288,7 +288,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'SR03',
-    name: 'Nightingale',
+    name: 'Tangerine Silk Saree',
     category: 'Saree',
     category_slug: 'womens-fashion',
     subcategory_slug: 'saree',
@@ -296,7 +296,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 8500.00,
     rating: 0,
     reviews: 0,
-    description: 'Nightingale — Premium Soft Organza / Tissue Silk base—delicate, lightweight, and offers a beautiful, subtle sheen.',
+    description: 'Tangerine Silk Saree — Premium Soft Organza / Tissue Silk base—delicate, lightweight, and offers a beautiful, subtle sheen.',
     sizes: ['Free Size'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/saree-04.jpg'] }],
     features: [
@@ -310,7 +310,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'SR04',
-    name: 'Limelight',
+    name: 'Maroon Drape Saree',
     category: 'Saree',
     category_slug: 'womens-fashion',
     subcategory_slug: 'saree',
@@ -318,7 +318,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 5200.00,
     rating: 0,
     reviews: 0,
-    description: 'Limelight — Premium Metallic Silk / Satin Blend base—features a rich gloss, smooth texture, and an incredibly fluid drape.',
+    description: 'Maroon Drape Saree — Premium Metallic Silk / Satin Blend base—features a rich gloss, smooth texture, and an incredibly fluid drape.',
     sizes: ['Free Size'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/saree-05.jpg'] }],
     features: [
@@ -332,7 +332,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'SR05',
-    name: 'Golden  Vine',
+    name: 'Mustard Dotted Saree',
     category: 'Saree',
     category_slug: 'womens-fashion',
     subcategory_slug: 'saree',
@@ -340,7 +340,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 5900.00,
     rating: 0,
     reviews: 0,
-    description: 'Golden  Vine — Premium Soft Organza base—semi-transparent, lightweight, crisp, and holds drape lines elegantly.',
+    description: 'Mustard Dotted Saree — Premium Soft Organza base—semi-transparent, lightweight, crisp, and holds drape lines elegantly.',
     sizes: ['Free Size'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/saree-06.jpg'] }],
     features: [
@@ -354,7 +354,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'SR06',
-    name: 'Queens Pandat',
+    name: 'Ruby Border Saree',
     category: 'Saree',
     category_slug: 'womens-fashion',
     subcategory_slug: 'saree',
@@ -362,7 +362,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 7900.00,
     rating: 0,
     reviews: 0,
-    description: 'Queens Pandat — Premium Metallic Tissue Silk / Soft Organza blend—exceptionally lightweight, smooth, and boasting a rich, luminous glossy sheen.',
+    description: 'Ruby Border Saree — Premium Metallic Tissue Silk / Soft Organza blend—exceptionally lightweight, smooth, and boasting a rich, luminous glossy sheen.',
     sizes: ['Free Size'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/saree-07.jpg'] }],
     features: [
@@ -376,7 +376,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'AB01',
-    name: 'Sawsan',
+    name: 'Onyx & Blush Open Abaya',
     category: 'Abaya',
     category_slug: 'womens-fashion',
     subcategory_slug: 'abaya',
@@ -384,7 +384,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 3440.00,
     rating: 0,
     reviews: 0,
-    description: 'Sawsan — Jafran and Sequence Fabric (Sequin)',
+    description: 'Onyx & Blush Open Abaya — Jafran and Sequence Fabric (Sequin)',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-04.jpg'] }],
     features: [
@@ -395,7 +395,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'AB02',
-    name: 'Serene',
+    name: 'Heritage Trim Abaya',
     category: 'Abaya',
     category_slug: 'womens-fashion',
     subcategory_slug: 'abaya',
@@ -403,7 +403,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 7800.00,
     rating: 0,
     reviews: 0,
-    description: 'Serene — Soft Georgette or Wrinkled Cotton.',
+    description: 'Heritage Trim Abaya — Soft Georgette or Wrinkled Cotton.',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-05.jpg'] }],
     features: [
@@ -414,7 +414,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'AB03',
-    name: 'Wardah',
+    name: 'Navy Satin Abaya',
     category: 'Abaya',
     category_slug: 'womens-fashion',
     subcategory_slug: 'abaya',
@@ -422,7 +422,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 4500.00,
     rating: 0,
     reviews: 0,
-    description: 'Wardah — Moslin Tissue & Vangchur',
+    description: 'Navy Satin Abaya — Moslin Tissue & Vangchur',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-06.jpg'] }],
     features: [
@@ -433,7 +433,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'AB04',
-    name: 'Noor Golap',
+    name: 'Dove Grey Abaya',
     category: 'Abaya',
     category_slug: 'womens-fashion',
     subcategory_slug: 'abaya',
@@ -441,7 +441,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 5000.00,
     rating: 0,
     reviews: 0,
-    description: 'Noor Golap — Moslin Tissue & Foil Jersey',
+    description: 'Dove Grey Abaya — Moslin Tissue & Foil Jersey',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-07.jpg'] }],
     features: [
@@ -452,7 +452,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'AB07',
-    name: 'Rania',
+    name: 'Sand Pleated Abaya',
     category: 'Abaya',
     category_slug: 'womens-fashion',
     subcategory_slug: 'abaya',
@@ -460,7 +460,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 4300.00,
     rating: 0,
     reviews: 0,
-    description: 'Rania — Main Body: An all-over sequin georgette/mesh or a heavy metallic shimmer lurex knit, giving it a dazzling, fully glittered texture that catches the light from every angle.Sleeve Cuffs: High-shine Silver Tissue or Satin, finished with delicate hanging bead work.',
+    description: 'Sand Pleated Abaya — Main Body: An all-over sequin georgette/mesh or a heavy metallic shimmer lurex knit, giving it a dazzling, fully glittered texture that catches the light from every angle.Sleeve Cuffs: High-shine Silver Tissue or Satin, finished with delicate hanging bead work.',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-08.jpg'] }],
     features: [
@@ -471,7 +471,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'AB08',
-    name: 'Rozalin',
+    name: 'Navy & Rose Layered Abaya',
     category: 'Abaya',
     category_slug: 'womens-fashion',
     subcategory_slug: 'abaya',
@@ -479,7 +479,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 6700.00,
     rating: 0,
     reviews: 0,
-    description: 'Rozalin — Moslin Tissue &Zafran',
+    description: 'Navy & Rose Layered Abaya — Moslin Tissue &Zafran',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-09.jpg'] }],
     features: [
@@ -490,7 +490,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'AB10',
-    name: 'Miner',
+    name: 'Black Tailored Layer Set',
     category: 'Abaya',
     category_slug: 'womens-fashion',
     subcategory_slug: 'abaya',
@@ -498,7 +498,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 6000.00,
     rating: 0,
     reviews: 0,
-    description: 'Miner — Moslin Tissue & Vangchur',
+    description: 'Black Tailored Layer Set — Moslin Tissue & Vangchur',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-10.jpg'] }],
     features: [
@@ -509,7 +509,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'AB12',
-    name: 'Nawra',
+    name: 'Beaded Sleeve Abaya',
     category: 'Abaya',
     category_slug: 'womens-fashion',
     subcategory_slug: 'abaya',
@@ -517,7 +517,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 5900.00,
     rating: 0,
     reviews: 0,
-    description: 'Nawra — Moslin Tissue & Vangchur',
+    description: 'Beaded Sleeve Abaya — Moslin Tissue & Vangchur',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-11.jpg'] }],
     features: [
@@ -528,7 +528,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'AB13',
-    name: 'Amira',
+    name: 'Monochrome Panel Abaya',
     category: 'Abaya',
     category_slug: 'womens-fashion',
     subcategory_slug: 'abaya',
@@ -536,7 +536,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 4600.00,
     rating: 0,
     reviews: 0,
-    description: 'Amira — Foil Jersey & Fendy',
+    description: 'Monochrome Panel Abaya — Foil Jersey & Fendy',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-12.jpg'] }],
     features: [
@@ -547,7 +547,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'AB14',
-    name: 'Husn',
+    name: 'Taupe Belted Abaya',
     category: 'Abaya',
     category_slug: 'womens-fashion',
     subcategory_slug: 'abaya',
@@ -555,7 +555,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 4500.00,
     rating: 0,
     reviews: 0,
-    description: 'Husn — Vanghur & Tissu',
+    description: 'Taupe Belted Abaya — Vanghur & Tissu',
     sizes: ['38', '40', '42', '44', '46', '48', '50'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-13.jpg'] }],
     features: [
@@ -566,7 +566,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   },
   {
     id: 'KP02',
-    name: 'Eco-Kaptan',
+    name: 'Black Embellished Kaftan',
     category: 'Kaftan',
     category_slug: 'womens-fashion',
     subcategory_slug: 'kaftan',
@@ -574,7 +574,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     originalPrice: 2500.00,
     rating: 0,
     reviews: 0,
-    description: 'Eco-Kaptan — Cotton',
+    description: 'Black Embellished Kaftan — Cotton',
     sizes: ['S', 'M', 'L'],
     colors: [{ name: 'As Shown', hex: '#7a4533', images: ['products/abaya-01.jpg', 'products/abaya-02.jpg', 'products/abaya-03.jpg'] }],
     features: [
